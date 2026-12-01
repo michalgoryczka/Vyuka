@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Laboratoř osobnosti</title>
+<style>
+:root{color-scheme:light;--ink:#202039;--muted:#57566f;--purple:#5834c5;--line:#e3e0ed;--paper:#f7f7fc;--nav:#18162c;--lav:#ebe5ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+button,input{font:inherit}button,a,input{touch-action:manipulation}
+a{color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #9372ff;outline-offset:4px}
+.skip{position:fixed;top:0;left:0;transform:translateY(-150%);z-index:5;background:white;padding:10px}.skip:focus{transform:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100dvh}
+aside{background:var(--nav);color:#f4f1ff;padding:28px 17px;position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;line-height:1.15;padding:0 8px 27px}
+.brand-mark,.symbol{display:grid;place-items:center;border-radius:13px;width:43px;height:43px;flex:none;font-size:1.4rem;background:#6d49dc;color:white}
+.brand small{display:block;color:#c8bde6;font-weight:500;font-size:.82rem;margin-top:5px}
+.nav-label{color:#b7adce;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:750;margin:15px 10px 8px}
+nav a{display:flex;align-items:center;gap:9px;text-decoration:none;padding:10px;border-radius:10px;color:#dcd5ef;font-size:.95rem;min-height:44px}
+nav a:hover,nav a[aria-current]{background:#37285d;color:white}nav a[aria-current]{box-shadow:inset 3px 0 #af98ff}
+.nav-icon{width:23px;text-align:center;flex:none;color:#c5b3ff}.done{margin-left:auto;color:#c9f4dc}
+.side-bottom{margin-top:auto;padding-top:22px}.side-bottom button{width:100%;background:none;color:#e1d8f4;border:1px solid #514566;border-radius:10px;padding:9px}
+.topbar{min-height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(20px,4vw,52px)}
+.crumb{color:var(--muted);font-size:.9rem}.crumb strong{color:var(--ink)}
+.progress-block{display:grid;grid-template-columns:auto 105px auto;align-items:center;gap:9px;font-size:.875rem;font-weight:700}
+progress{width:100%;height:9px;border:none;border-radius:12px;background:#e9e2fa;accent-color:var(--purple);overflow:hidden}progress::-webkit-progress-bar{background:#e9e2fa}progress::-webkit-progress-value{background:var(--purple);transition:width .25s}progress::-moz-progress-bar{background:var(--purple)}
+main{max-width:1300px;margin:auto;padding:30px clamp(20px,4vw,52px) 46px;outline:none}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15;letter-spacing:-.025em}h1{font-size:clamp(2.35rem,5.4vw,4.7rem);margin-bottom:16px}h2{font-size:clamp(1.45rem,3vw,1.95rem);margin-bottom:13px}h3{margin-bottom:8px}
+p{margin-bottom:14px}.muted{color:var(--muted)}.eyebrow{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:#5435ad;font-weight:800;margin-bottom:13px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:16px;padding:clamp(24px,4vw,52px);border:1px solid #dfd4fa;border-radius:24px;background:linear-gradient(118deg,#f1ebff,#e3d8ff);overflow:hidden}
+.hero p:not(.eyebrow){max-width:48ch;color:#453960;margin-bottom:23px}.illustration{position:relative;height:250px;display:grid;place-items:center;isolation:isolate}
+.orbit,.orbit:before,.orbit:after{position:absolute;border:1px solid #a990e0;border-radius:50%;width:220px;height:220px;max-width:100%;content:""}.orbit:before{inset:15px;width:calc(100% - 30px);height:calc(100% - 30px);border-style:dashed}.orbit:after{inset:34px;width:calc(100% - 68px);height:calc(100% - 68px)}
+.petal{position:absolute;width:82px;height:105px;top:50%;left:50%;border-radius:70% 60% 65% 55%;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(var(--turn));background:var(--petal);mix-blend-mode:multiply;opacity:.76;animation:unfold .65s ease-out both}
+@keyframes unfold{from{opacity:0;transform:translate(-50%,-100%) rotate(var(--turn)) scale(.55)}}
+.spark{position:absolute;color:#6335c8;font-size:1.6rem;top:8%;right:12%}.spark:last-child{top:auto;right:auto;bottom:5%;left:11%;font-size:1rem}
+.section-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:29px 0 13px}.section-row h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid.two,.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card{display:flex;flex-direction:column;text-decoration:none;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:#a58ce9}.card h3{margin-top:14px;font-size:1.12rem}.card p{font-size:.92rem;color:var(--muted)}.card .cta{margin-top:auto;font-size:.9rem;color:var(--purple);font-weight:750}.symbol{background:var(--bg,#eae2ff);color:var(--fg,#552fbc)}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;padding:9px 16px;background:var(--purple);border:1px solid var(--purple);color:white;font-weight:750;text-decoration:none}.btn:hover:not(:disabled){background:#4825a9}.btn.secondary{background:#fff;color:var(--purple);border-color:#d6c8fa}.btn.secondary:hover:not(:disabled){background:#eee7ff}
+.page-head{margin-bottom:22px}.page-head h1{font-size:clamp(2rem,5vw,3.45rem)}.page-head p:last-child{max-width:75ch}.notice{background:#eee8ff;border-radius:12px;padding:13px 16px;margin:17px 0;color:#402d69;border-left:4px solid #8b67ea}.notice p:last-child,.panel p:last-child{margin-bottom:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:19px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button,.jump button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:7px 12px}.tabs button[aria-pressed=true],.jump button[aria-current]{background:var(--lav);color:#4523a2;border-color:#9375e8}.jump button[data-done]{box-shadow:inset 0 -3px #8c70dd}.jump{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.jump button{min-width:44px}
+.chart-wrap{container-type:inline-size}.quadrants{display:grid;grid-template-columns:1fr 1fr;gap:5px;position:relative;margin:10px 0}.quadrants button{padding:clamp(6px,3cqw,20px) 3px;min-height:clamp(74px,19cqw,110px);overflow-wrap:anywhere;font-size:clamp(.85rem,4.5cqw,1.1rem);border:1px solid #ded1f5;color:#302147;font-weight:750;background:#f1eafd;border-radius:9px}.quadrants button:nth-child(2){background:#ffe9d1}.quadrants button:nth-child(3){background:#e3f5ed}.quadrants button:nth-child(4){background:#e5ecff}.quadrants button[aria-pressed=true]{outline:2px solid var(--purple);outline-offset:-3px}.axis{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;color:var(--muted)}.axis.center{justify-content:center}
+canvas{display:block;width:100%;height:300px}.slider{margin-bottom:11px}.slider label{display:flex;justify-content:space-between;gap:6px;font-weight:700}.slider input{width:100%;accent-color:var(--purple)}.slider small{display:block;color:var(--muted)}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:750;margin-bottom:12px;padding:0}.option{display:flex;align-items:baseline;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}.option:has(input:checked){background:#f1eaff;border-color:#a68be9}.option input{accent-color:var(--purple);flex:none}
+.feedback{margin-top:15px;background:#e8f6ef;border-radius:10px;padding:12px;color:#164934}.feedback[data-wrong]{background:#fff0df;color:#633608}.review{padding-left:25px}.review li{padding:8px 0;border-bottom:1px solid var(--line)}details.sources{margin-top:24px;color:var(--muted);font-size:.9rem}summary{cursor:pointer;font-weight:700}dialog{border:1px solid var(--line);border-radius:16px;padding:22px;width:min(440px,90vw);color:var(--ink)}dialog::backdrop{background:#17122b99}
+@media(max-width:1130px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:840px){.shell{grid-template-columns:192px minmax(0,1fr)}aside{padding-inline:10px}.split{grid-template-columns:1fr}.illustration{transform:scale(.85);height:210px}.hero{grid-template-columns:1.4fr .85fr}.orbit{width:180px;height:180px}}
+@media(max-width:650px){.shell{display:block}aside{position:static;height:auto;padding:12px}.brand{padding:0 0 9px}.brand small,.nav-label{display:none}nav{display:flex;flex-wrap:wrap;gap:3px}nav a{font-size:.85rem;padding:6px 8px;gap:4px;min-height:40px}.nav-icon{width:15px}.side-bottom{padding-top:8px}.side-bottom button{width:auto;min-height:40px;font-size:.85rem}.topbar{min-height:56px;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:2}.progress-block{grid-template-columns:auto 70px auto}.progress-block label{display:none}main{padding-top:19px}.hero{display:block}.illustration{height:125px;transform:scale(.57);margin:-7px 0 -11px}.card,.panel{padding:15px}.grid,.grid.two{gap:9px}}
+@media(max-width:365px){.illustration{display:none}.grid,.grid.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<div class="shell">
+<aside>
+<div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Laboratoř<br>osobnosti<small>Gymnázium · ZSV</small></div></div>
+<nav id="nav" aria-label="Výukové kapitoly"></nav>
+<div class="side-bottom"><button id="reset" type="button">Restartovat všechny aktivity</button></div>
+</aside>
+<div>
+<header class="topbar"><div class="crumb" id="crumb"></div><div class="progress-block"><label for="progress">Pokrok</label><progress id="progress" aria-label="Celkový pokrok" max="20" value="0"></progress><span id="progressText" aria-live="polite">0 %</span></div></header>
+<main id="obsah" tabindex="-1"></main>
+</div>
+</div>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><h2 id="resetTitle">Začít znovu?</h2><p>Vymaže se pokrok, volby v diagramech, odpovědi i výsledek testu v tomto prohlížeči.</p><div class="actions"><button class="btn secondary" type="button" value="cancel" autofocus>Zrušit</button><button class="btn" type="button" value="reset">Restartovat</button></div></dialog>
+<script>
+'use strict';
+const lessons = [
+ ['hipp','Hippokratés','◈','Čtyři temperamenty a jejich původ v antické medicíně.','Historický výklad','#fff0d9','#8a490d'],
+ ['jung','Jung','◐','Dva postoje a čtyři psychické funkce.','Historická typologie','#fae5ee','#9c2c63'],
+ ['eysenck','Eysenck','⊞','Dvě osy, čtyři kvadranty a třetí dimenze modelu PEN.','Rysový model 20. století','#e4edff','#3057a8'],
+ ['big','Big Five','✳','Pět spojitých dimenzí. Sestav si ukázkový profil.','Současný rysový model','#e1f5ed','#23694e']
+];
+const temperament = [
+ ['Sangvinik','krev','V tradičních popisech bývá společenský, živý a rychle se nadchne.'],
+ ['Cholerik','žlutá žluč','V tradičních popisech reaguje energicky a prudce, zejména při překážce.'],
+ ['Melancholik','černá žluč','V tradičních popisech je spíše zdrženlivý, citlivý a skloněný k přemítání.'],
+ ['Flegmatik','hlen','V tradičních popisech reaguje klidně a s rozvahou.']
+];
+const jung = [
+ ['Introverze','Pozornost se v Jungově pojetí obrací hlavně k subjektivní zkušenosti, vlastním představám a úvahám.','Klára si nejprve sama promyslí, jak tématu rozumí, a pak svůj pohled sdílí.'],
+ ['Extraverze','Pozornost se v Jungově pojetí obrací hlavně k vnějším objektům, lidem a dění.','Petr si téma ujasňuje rozhovorem a sleduje, jak na něj reagují spolužáci.']
+];
+const quadrants = [
+ ['Melancholik','Nižší extraverze a vyšší neuroticismus','Příklad popisuje tišší projev a citlivější reakci na zátěž.'],
+ ['Cholerik','Vyšší extraverze a vyšší neuroticismus','Příklad spojuje aktivní projev s prudší emoční reakcí.'],
+ ['Flegmatik','Nižší extraverze a nižší neuroticismus','Příklad spojuje tišší projev s klidnější reakcí na zátěž.'],
+ ['Sangvinik','Vyšší extraverze a nižší neuroticismus','Příklad spojuje společenský projev s klidnější reakcí na zátěž.']
+];
+const traits = [
+ ['O','Otevřenost vůči zkušenosti','Zájem o nové myšlenky a zážitky','Upřednostňuje známé postupy','Rád zkoumá nové možnosti'],
+ ['C','Svědomitost','Plánování, vytrvalost a organizace','Plánuje méně dopředu','Drží se plánu a termínů'],
+ ['E','Extraverze','Společenskost, aktivita a průbojnost','Preferuje klidnější prostředí','Aktivně vyhledává společnost'],
+ ['A','Přívětivost','Ohleduplnost, důvěra a spolupráce','Častěji zpochybňuje návrhy ostatních','Snadněji hledá dohodu'],
+ ['N','Neuroticismus','Tendence prožívat negativní emoce','Reaguje na zátěž klidněji','Snáze prožívá obavy nebo napětí']
+];
+const cases = [
+ ['Změna v rozvrhu','Po oznámení změny programu Nela rychle navrhne náhradní plán, ale vzápětí se kvůli zdržení rozčílí.','Který historický temperament tento popis připomíná?',['Flegmatik','Cholerik','Melancholik'],1,'Rychlá, energická a prudká reakce připomíná tradiční popis cholerika. Záleží také na okolnostech změny.'],
+ ['Klid při výpadku','Během zkoušky divadla vypadnou světla. Adam klidně počká a pak s ostatními pokračuje.','Který tradiční popis se hodí k této reakci?',['Flegmatik','Sangvinik','Cholerik'],0,'Rozvaha a klid připomínají flegmatika. Adam mohl klidně reagovat i díky předchozí zkušenosti.'],
+ ['První den na kurzu','Marek se rychle nadchne pro novou hru, rozesměje skupinu a zapojí se do několika aktivit.','Který historický temperament tento popis připomíná?',['Melancholik','Flegmatik','Sangvinik'],2,'Živost, nadšení a společenskost připomínají tradiční popis sangvinika.'],
+ ['Po zpětné vazbě','Irena zprvu mlčí a později dlouho přemýšlí o kritice svého výkresu.','Který historický temperament tento popis připomíná?',['Cholerik','Melancholik','Sangvinik'],1,'Zdrženlivost a přemítání odpovídají tradičnímu popisu melancholika.'],
+ ['Příprava na debatu','Eliška si při přípravě složitého tématu nejprve v tichu promyslí vlastní stanovisko.','Který postoj v Jungově pojetí situace ilustruje?',['Introverzi','Extraverzi','Cítění'],0,'Důraz na vlastní úvahy ilustruje obrácení k subjektivní zkušenosti.'],
+ ['Rozhovor o filmu','David si svůj názor na film ujasňuje tím, že se ptá kamarádů na jejich dojmy a navazuje na ně.','Který postoj v Jungově pojetí situace ilustruje?',['Vnímání','Introverzi','Extraverzi'],2,'Pozornost směřuje k podnětům z okolí. V Jungově pojetí to ilustruje extraverzi.'],
+ ['Záhadný obrázek','Tereza při pohledu na neznámý obrázek navrhuje, jaký skrytý příběh by mohl naznačovat.','Kterou Jungovu funkci ilustruje tento důraz na možnosti a významy?',['Intuici','Vnímání','Myšlení'],0,'Intuice v Jungově modelu zachycuje možnosti a souvislosti, které přesahují přímo vnímané detaily.'],
+ ['Prezentační den','V několika třídních projektech se Jáchym snadno ujímá slova. I při technických potížích reaguje obvykle klidně.','Který kvadrant Eysenckova diagramu ilustruje popis?',['Nižší E a vyšší N','Vyšší E a nižší N','Vyšší E a vyšší N'],1,'Iniciativa ve skupině ilustruje vyšší extraverzi (E), obvyklý klid při potížích nižší neuroticismus (N).'],
+ ['Před soutěží','Lenka často upřednostňuje samostatnou práci. Před mnoha soutěžemi mívá výrazné obavy.','Kterou kombinaci os Eysenckova diagramu příklad ilustruje?',['Vyšší E a nižší N','Nižší E a nižší N','Nižší E a vyšší N'],2,'Preference klidné samostatné práce může ilustrovat nižší E, opakované obavy při zátěži vyšší N.'],
+ ['Skupinový projekt','Míša si rozděluje práci na etapy, kontroluje postup a pravidelně dodržuje termíny.','Který rys Big Five je v popisu nejvýraznější?',['Svědomitost','Extraverze','Přívětivost'],0,'Plánování a dotahování práce patří ke svědomitosti.'],
+ ['Pokus v ateliéru','Šimon rád zkouší nové výtvarné postupy a hledá neobvyklé kombinace materiálů.','Který rys Big Five popis nejlépe ilustruje?',['Neuroticismus','Otevřenost vůči zkušenosti','Přívětivost'],1,'Zvídavost a experimentování ilustrují otevřenost vůči zkušenosti.'],
+ ['Společná dohoda','Při neshodě se Zuzka snaží porozumět oběma stranám a hledá řešení, které mohou přijmout všichni.','Který rys Big Five nejlépe vystihuje popsané chování?',['Extraverze','Svědomitost','Přívětivost'],2,'Ohleduplnost a ochota spolupracovat jsou typickými projevy přívětivosti.'],
+ ['Školní klub','Vojta pravidelně vyhledává akce se spolužáky, začíná rozhovory a aktivně se zapojuje.','Který rys Big Five je nejlépe ilustrován?',['Extraverze','Neuroticismus','Svědomitost'],0,'Opakované vyhledávání společnosti a aktivita ilustrují vyšší extraverzi.'],
+ ['Čekání na výsledky','Saša často prožívá napětí i tehdy, když nejistá situace obvykle dopadne dobře.','Kterou dimenzi Big Five toto chování ilustruje?',['Otevřenost vůči zkušenosti','Neuroticismus','Přívětivost'],1,'Častější prožívání obav a napětí souvisí s dimenzí neuroticismu. Jde o běžný osobnostní rys.'],
+ ['Dvě prostředí','Nora během jedné hodiny téměř nemluví, odpoledne ale vede debatu ve známém kroužku.','Co je z popisu nejpřesnější vyvodit?',['Nora má nutně průměrnou extraverzi.','Nora má určitě vysokou extraverzi.','Projev se mění s prostředím a k odhadu rysu je třeba více údajů.'],2,'Chování může ovlivnit známost skupiny, zájem o téma i aktuální rozpoložení. K posouzení rysu je třeba širšího vzorce chování.']
+];
+const quiz = [
+ ['Co znamená temperament?',['Typické tempo, intenzita a emoční dynamika reagování.','Soubor školních znalostí.','Měřítko morální zralosti.'],0,'Temperament popisuje zejména způsob a dynamiku reakcí.'],
+ ['Která tekutina se v humorální tradici spojovala se sangvinikem?',['Hlen','Krev','Černá žluč'],1,'K sangvinikovi se v tradičním schématu přiřazovala krev.'],
+ ['Jak dnes hodnotíme vysvětlení temperamentu tělesnými šťávami?',['Platný diagnostický postup','Biologický základ Big Five','Historická představa bez vědecké opory'],2,'Humorální teorie patří k dějinám medicíny a psychologie.'],
+ ['Který temperament historické schéma spojuje s hlenem?',['Flegmatika','Melancholika','Cholerika'],0,'Hlen se tradičně přiřazoval k flegmatikovi.'],
+ ['Kam podle Junga převážně směřuje pozornost při introvertovaném postoji?',['K podnětům a dění v okolí.','K vlastní subjektivní zkušenosti.','Výhradně k tělesným pocitům.'],1,'Introvertovaný postoj klade důraz na subjektivní stránku zkušenosti.'],
+ ['Které čtyři funkce rozlišoval Jung?',['Emoce, pozornost, paměť a vůli.','Myšlení, paměť, vnímání a sociabilitu.','Myšlení, cítění, smyslové vnímání a intuici.'],2,'Jung rozlišoval dvě hodnoticí a dvě vnímající funkce.'],
+ ['Jakou roli má u Junga cítění?',['Posuzování hodnoty a významu.','Zaznamenávání světla a zvuku.','Logické třídění argumentů.'],0,'Technický termín cítění u Junga označuje hodnoticí funkci.'],
+ ['Které osy ukazuje klasický Eysenckův diagram se čtyřmi temperamenty?',['Přívětivost a svědomitost','Extraverzi a neuroticismus','Intuici a smyslové vnímání'],1,'Schéma kříží spojité dimenze extraverze a neuroticismu.'],
+ ['Kde je v diagramu sangvinik?',['Nižší E a vyšší N','Vyšší E a vyšší N','Vyšší E a nižší N'],2,'Sangvinik leží na straně vyšší extraverze a nižšího neuroticismu.'],
+ ['Kde je v diagramu melancholik?',['Nižší E a vyšší N','Nižší E a nižší N','Vyšší E a nižší N'],0,'Melancholik odpovídá nižší extraverzi a vyššímu neuroticismu.'],
+ ['Co označuje P v Eysenckově modelu PEN?',['Přívětivost','Psychoticismus','Psychózu jako klinickou diagnózu'],1,'Psychoticismus je název rysové dimenze Eysenckova modelu.'],
+ ['Co vyjadřuje spojitá dimenze?',['Pět od sebe oddělených skupin.','Výhradně dvě možné hodnoty.','Škálu s mezilehlými hodnotami.'],2,'Na dimenzi lze popsat i pozice mezi krajními póly.'],
+ ['Co patří mezi dimenze Big Five?',['Přívětivost','Psychoticismus','Inteligence'],0,'Přívětivost zachycuje zejména ohleduplnost, důvěru a spolupráci.'],
+ ['Kterou dimenzi ilustruje obliba plánování a dodržování termínů?',['Extraverzi','Svědomitost','Neuroticismus'],1,'Organizace a plnění závazků ilustrují svědomitost.'],
+ ['Co nejlépe ilustruje vyšší otevřenost vůči zkušenosti?',['Pravidelné kontrolování termínů.','Snadné prožívání napětí.','Zájem o neznámé myšlenky a postupy.'],2,'Otevřenost vystihuje zvídavost a zájem o nové zkušenosti.'],
+ ['Co zpravidla popisuje vyšší neuroticismus?',['Častější sklon k obavám a emočnímu napětí.','Vyšší ochotu spolupracovat.','Silnější zájem o nové zážitky.'],0,'Neuroticismus označuje sklon k negativním emocím a citlivost vůči zátěži.'],
+ ['Z čeho vychází lexikální přístup k výzkumu osobnosti?',['Z předpokladu, že osobnost odhalí krevní test.','Z předpokladu, že významné individuální rozdíly zachycuje jazyk.','Z předpokladu, že všichni mají stejný profil.'],1,'Výzkumníci zkoumali například význam a souvýskyt slov popisujících osobnost.'],
+ ['Jaký závěr dovoluje jedno pozorování tichého chování?',['Spolehlivě určí Jungův typ.','Určí nízkou extraverzi ve všech prostředích.','Popíše chování v jedné konkrétní situaci.'],2,'Pro posouzení rysu potřebujeme širší soubor údajů a znalost kontextu.'],
+ ['Co představují hodnoty nastavené posuvníky v této aplikaci?',['Libovolný ilustrační profil.','Percentily mezi českými gymnazisty.','Skóre standardizovaného dotazníku.'],0,'Posuvníky slouží k demonstraci kombinací dimenzí.'],
+ ['Které tvrzení nejlépe vystihuje Big Five?',['Každý člověk patří do jednoho z pěti typů.','Osobnost popisuje kombinací pěti rysových dimenzí.','Prožívání vysvětluje poměrem čtyř tělesných tekutin.'],1,'Big Five popisuje individuální rozdíly pomocí pěti dimenzí.']
+];
+const $ = id => document.getElementById(id);
+const overview = ['uvod','Přehled','⌂'];
+const practice = [['situace','Modelové situace','◇'],['test','Znalostní test','✓']];
+const pages = [overview,...lessons,...practice];
+const key = 'laborator-osobnosti-v1';
+const fresh = () => ({learned:[], hip:0, jung:0, eyes:0, values:[50,50,50,50,50], cases:Array(cases.length).fill(null), caseIndex:0, answers:Array(quiz.length).fill(null), quizIndex:0, submitted:false});
+function read() {
+ try {
+  const data = JSON.parse(localStorage.getItem(key));
+  if (data && Array.isArray(data.learned) && data.cases?.length === cases.length && data.answers?.length === quiz.length && data.values?.length === traits.length) return data;
+ } catch {}
+ return fresh();
+}
+let state = read();
+let route = '';
+let observer;
+function save() {
+ try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+ updateChrome();
+}
+function updateChrome() {
+ const visited = state.cases.filter(x=>x!==null).length;
+ const units = state.learned.length + visited + Number(state.submitted);
+ $('progress').value = units;
+ $('progressText').textContent = Math.round(units/20*100)+' %';
+ for (const link of $('nav').querySelectorAll('a')) {
+  const id = link.hash.slice(1);
+  if (id===route) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+  link.querySelector('.done').textContent = state.learned.includes(id) || (id==='situace' && visited===15) || (id==='test' && state.submitted) ? '✓' : '';
+  if (link.querySelector('.done').textContent) link.querySelector('.done').setAttribute('aria-label','Dokončeno');
+  else link.querySelector('.done').removeAttribute('aria-label');
+ }
+}
+function navLink([id,name,icon]) {
+ return `<a href="#${id}"><span class="nav-icon" aria-hidden="true">${icon}</span>${name}<span class="done"></span></a>`;
+}
+$('nav').innerHTML = navLink(overview)+'<div class="nav-label">Výukové kapitoly</div>'+lessons.map(navLink).join('')+'<div class="nav-label">Procvičování</div>'+practice.map(navLink).join('');
+const action = (label, attrs='', kind='') => `<button type="button" class="btn ${kind}" ${attrs}>${label}</button>`;
+const link = (label,id,kind='') => `<a class="btn ${kind}" href="#${id}">${label}</a>`;
+const head = (tag,title,description) => `<header class="page-head"><p class="eyebrow">${tag}</p><h1>${title}</h1><p class="muted">${description}</p></header>`;
+const note = text => `<div class="notice"><p>${text}</p></div>`;
+function card([id,name,icon,description,,bg,fg]) {
+ return `<a class="card" href="#${id}"><span class="symbol" style="--bg:${bg||'#eee7ff'};--fg:${fg||'#552fbc'}" aria-hidden="true">${icon}</span><h3>${name}</h3><p>${description}</p><span class="cta">Otevřít</span></a>`;
+}
+function home() {
+ return `<section class="hero"><div><p class="eyebrow">Interaktivní výuka · ZSV</p><h1>Laboratoř<br>osobnosti</h1><p>Prozkoumej, jak se psychologie posunula od čtyř temperamentů k pěti osobnostním rysům. Vyzkoušej si diagramy, modelové situace a závěrečný test.</p>${link('Začít výuku','hipp')}</div>
+ <div class="illustration" aria-hidden="true"><div class="orbit"></div>${['#b392ff','#82e1c3','#7faaff','#ffa995','#e38fce'].map((c,i)=>`<i class="petal" style="--petal:${c};--turn:${i*72}deg"></i>`).join('')}<span class="spark">✦</span><span class="spark">✧</span></div></section>
+ <div class="section-row"><h2>Výukové kapitoly</h2></div><div class="grid">${lessons.map(card).join('')}</div>
+ <div class="section-row"><h2>Procvičování</h2></div><div class="grid two">${card(['situace','Modelové situace','◇','15 příběhů s okamžitou zpětnou vazbou.'])}${card(['test','Znalostní test','✓','20 otázek s výsledkem a vysvětlením.'])}</div>
+ <details class="sources"><summary>Pokrok, podklady a literatura</summary><p>Každá ze čtyř dokončených kapitol, každá z patnácti vyřešených situací a odevzdání testu tvoří 5 % pokroku. Aplikace ukládá průběh v tomto prohlížeči, pokud podporuje místní úložiště pro otevřený soubor.</p><p>Výukové podklady: obě přiložené prezentace Typologie osobnosti a Typologie osobnosti Big Five a materiál PhDr. Jitky Ivankové Typologie osobnosti (2013). K tématu: C. G. Jung, <i>Psychologische Typen</i> (1921); H. J. Eysenck a M. W. Eysenck, <i>Personality and Individual Differences</i> (1985); O. P. John, L. P. Naumann a C. J. Soto, <i>Paradigm Shift to the Integrative Big Five Trait Taxonomy</i> (2008).</p></details>`;
+}
+function lessonFooter(next) {
+ return `<div class="actions"><button id="complete" class="btn" type="button" ${state.learned.includes(route)?'disabled':''}>${state.learned.includes(route)?'Kapitola dokončena':'Označit kapitolu za dokončenou'}</button>${link(next==='situace'?'Přejít k situacím':'Další kapitola',next,'secondary')}</div>`;
+}
+const tabs = (data, selected, group) => `<div class="tabs" role="group" aria-label="${group}">${data.map(([name],i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===selected}">${name}</button>`).join('')}</div>`;
+function hippPage() {
+ return head('Historický výklad','Hippokratova typologie','Temperament označuje typické tempo, intenzitu a emoční průběh reakcí. Antická medicína se pokoušela tyto rozdíly vysvětlit pomocí čtyř tělesných šťáv.')
+ + note('Nauka o čtyřech šťávách patří k hippokratovské tradici. Spojení se čtyřmi temperamenty rozpracovala pozdější lékařská tradice včetně Galéna. Vysvětlení povahy poměrem šťáv nemá vědeckou oporu.')
+ + `<section class="panel"><h2>Čtyři tradiční temperamenty</h2>${tabs(temperament,state.hip,'Temperamenty')}<div id="detail" aria-live="polite"></div></section>`+lessonFooter('jung');
+}
+function jungPage() {
+ return head('Historická typologie','Jungova typologie','Carl Gustav Jung (1921) rozlišoval dva základní postoje a čtyři psychické funkce. Kombinací postoje s převládající funkcí popisoval osm základních typů.')
+ + `<section class="panel"><h2>Dva postoje</h2>${tabs(jung,state.jung,'Jungovy postoje')}<div id="detail" aria-live="polite"></div></section>`
+ + `<section class="panel" style="margin-top:16px"><h2>Čtyři psychické funkce</h2><div class="grid two"><div><h3>Myšlení</h3><p>Posuzuje vztahy pomocí pojmů a logiky.</p></div><div><h3>Cítění</h3><p>Posuzuje hodnotu a význam pro člověka.</p></div><div><h3>Smyslové vnímání</h3><p>Zprostředkovává konkrétní smyslové podněty.</p></div><div><h3>Intuice</h3><p>Zachycuje možnosti a souvislosti.</p></div></div></section>`
+ + note('Jungův postoj je teoretický konstrukt. Extraverze v Big Five je měřitelná rysová dimenze a zahrnuje například společenskost a aktivitu.')+lessonFooter('eysenck');
+}
+function eyesPage() {
+ return head('Rysový model 20. století','Eysenckův diagram','Hans Jürgen Eysenck popisoval osobnost pomocí spojitých dimenzí. V diagramu vyber kvadrant a prozkoumej, jak se kombinují extraverze (E) a neuroticismus (N).')
+ + `<div class="split"><section class="panel chart-wrap"><h2>Mapa temperamentů</h2><div class="axis center">Vyšší neuroticismus (N)</div><div class="quadrants" role="group" aria-label="Kvadranty Eysenckova diagramu">${quadrants.map(([name],i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===state.eyes}">${name}</button>`).join('')}</div><div class="axis center">Nižší neuroticismus (N)</div><hr><div class="axis"><span>Nižší extraverze</span><span>Vyšší extraverze</span></div></section><section class="panel"><div id="detail" aria-live="polite"></div><hr><h3>Model PEN</h3><p>Pozdější třírozměrný model zahrnuje psychoticismus (P), extraverzi (E) a neuroticismus (N). Psychoticismus je zde označení dimenze spojené například s nekonformitou a tvrdostí v mezilidských vztazích. Klinická psychóza se posuzuje samostatně.</p></section></div>`
+ + note('Názvy temperamentů slouží jako orientační popisky kvadrantů. Obě osy mají také mezilehlé hodnoty.')+lessonFooter('big');
+}
+function bigPage() {
+ return head('Současný rysový model','Model Big Five','Big Five popisuje osobnost jako kombinaci pěti spojitých dimenzí. Model vznikal mimo jiné výzkumem výrazů, jimiž lidé popisují osobnost, a výzkumem osobnostních dotazníků.')
+ + `<div class="split"><section class="panel"><h2>Uprav ukázkový profil</h2>${traits.map(([,name,description],i)=>`<div class="slider"><label for="trait${i}">${name} <output for="trait${i}" id="value${i}">${state.values[i]}</output></label><input type="range" min="0" max="100" step="1" id="trait${i}" data-trait="${i}" value="${state.values[i]}" aria-describedby="traitdesc${i}"><small id="traitdesc${i}">${description}</small></div>`).join('')}${action('Obnovit výchozí profil','id="profileReset"','secondary')}</section><section class="panel"><h2>Profil v grafu</h2><canvas id="radar" role="img" aria-label="Radarový graf ukázkového profilu"></canvas><p class="muted">Střed odpovídá hodnotě 0 a vnější okraj hodnotě 100. Písmena OCEAN vycházejí z anglických názvů rysů.</p></section></div>
+ <details class="panel" style="margin-top:16px"><summary>Jak se mohou projevovat nižší a vyšší hodnoty?</summary><ul>${traits.map(([,name,,low,high])=>`<li><strong>${name}</strong> · Nižší: ${low.toLowerCase()}. Vyšší: ${high.toLowerCase()}.</li>`).join('')}</ul></details>`
+ + note('Posuvníky vytvářejí fiktivní profil na ilustrační škále 0–100. Ve výzkumu se používají ověřené nástroje a jejich vlastní skórování. Vyšší hodnota sama o sobě neznamená lepší výsledek.')+lessonFooter('situace');
+}
+function updateDetail() {
+ const selections = {hipp:[temperament,state.hip],jung:[jung,state.jung],eysenck:[quadrants,state.eyes]};
+ const [items,index] = selections[route];
+ const [name,subtitle,description] = items[index];
+ for (const button of $('obsah').querySelectorAll('[data-pick]')) button.setAttribute('aria-pressed', String(Number(button.dataset.pick)===index));
+ $('detail').innerHTML = `<h3>${name}</h3><p>${route==='hipp'?`<strong>Tradičně přiřazená šťáva:</strong> ${subtitle}.`:subtitle}</p><p>${route==='jung'?'<strong>Příklad:</strong> ':''}${description}</p>`;
+}
+function drawRadar() {
+ const canvas = $('radar');
+ if (!canvas) return;
+ const {width,height} = canvas.getBoundingClientRect();
+ const scale = devicePixelRatio || 1;
+ canvas.width = Math.round(width*scale);
+ canvas.height = Math.round(height*scale);
+ canvas.setAttribute('aria-label', 'Ukázkový profil. '+traits.map(([,name],i)=>`${name} ${state.values[i]}`).join(', '));
+ const ctx = canvas.getContext('2d');
+ if (!ctx || !width) return;
+ ctx.scale(scale,scale);
+ const cx = width/2, cy = height/2+7, radius = Math.min(width/2-28,height/2-35);
+ const point = (i,f)=>[cx+Math.cos(i*Math.PI*2/5-Math.PI/2)*radius*f,cy+Math.sin(i*Math.PI*2/5-Math.PI/2)*radius*f];
+ function polygon(fractions) {
+  ctx.beginPath();
+  fractions.forEach((f,i)=>{const [x,y]=point(i,f); if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);});
+  ctx.closePath();
+ }
+ ctx.strokeStyle='#d9ceed';
+ for (const level of [.25,.5,.75,1]) {
+  polygon(Array(5).fill(level));
+  ctx.stroke();
+ }
+ traits.forEach(([letter],i)=>{
+  const [x,y]=point(i,1);
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();
+  const [lx,ly]=point(i,1.15);
+  ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#3e2c66';ctx.fillText(letter,lx,ly);
+ });
+ polygon(state.values.map(v=>v/100));
+ ctx.fillStyle='#8f64e960';ctx.fill();
+ ctx.strokeStyle='#6134c6';ctx.lineWidth=2.5;ctx.stroke();
+ state.values.forEach((v,i)=>{
+  const [x,y]=point(i,v/100);
+  ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fillStyle='#5834c5';ctx.fill();
+ });
+}
+function options(prompt,choices,selected,locked) {
+ return `<fieldset><legend>${prompt}</legend>${choices.map((choice,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" ${selected===i?'checked':''} ${locked?'disabled':''}>${choice}</label>`).join('')}</fieldset>`;
+}
+function jump(items,index,answers,label) {
+ return `<div class="jump" role="group" aria-label="${label}">${items.map((_,i)=>`<button type="button" data-jump="${i}" ${i===index?'aria-current="step"':''} ${answers[i]!==null?'data-done':''} aria-label="${i+1}${answers[i]!==null?', zodpovězeno':''}">${i+1}</button>`).join('')}</div>`;
+}
+function feedbackRegion() {
+ return '<div id="feedback" aria-live="polite"></div>';
+}
+function showCaseFeedback() {
+ const selected = state.cases[state.caseIndex];
+ const [,,,choices,correct,explanation] = cases[state.caseIndex];
+ if (selected===null) return;
+ $('feedback').innerHTML = `<div class="feedback" ${selected===correct?'':'data-wrong'}><strong>${selected===correct?'Správně.':`Správná odpověď: ${choices[correct]}`}</strong> ${explanation}</div>`;
+}
+function casePage() {
+ const i = state.caseIndex;
+ const [title,scenario,prompt,choices] = cases[i];
+ const solved = state.cases.filter(v=>v!==null).length;
+ return head('Procvičování','Modelové situace','Vyber vysvětlení, které nejlépe odpovídá danému modelu. Příběhy slouží k výuce a nelze z nich určovat osobnost ani stanovovat diagnózu.')
+ + `<section class="panel"><p class="eyebrow" id="activityStatus">Vyřešeno ${solved} z ${cases.length}</p>${jump(cases,i,state.cases,'Výběr situace')}<h2 id="activityTitle" tabindex="-1" style="scroll-margin-top:70px">${i+1}. ${title}</h2><p>${scenario}</p>${options(prompt,choices,state.cases[i],state.cases[i]!==null)}${feedbackRegion()}<div class="actions">${action('Předchozí',i===0?'disabled':'data-step="-1"','secondary')}${action('Ověřit odpověď','id="checkCase" disabled')}${i<cases.length-1?action('Další','data-step="1"','secondary'):link('Přejít k testu','test','secondary')}</div></section>`;
+}
+function quizPage() {
+ if (state.submitted) {
+  const score = quiz.reduce((n,[,,correct],i)=>n+Number(state.answers[i]===correct),0);
+  return head('Výsledek','Znalostní test',`Získáno ${score} z ${quiz.length} bodů (${Math.round(100*score/quiz.length)} %). Každá správná odpověď má hodnotu jednoho bodu.`)
+  + `<section class="panel"><h2>Přehled odpovědí</h2><ol class="review">${quiz.map(([q,choices,correct,explanation],i)=>`<li><strong>${q}</strong><div>${state.answers[i]===correct?'Správně':'Chybně'} · Tvá odpověď: ${choices[state.answers[i]]}</div>${state.answers[i]===correct?'':`<div>Správná odpověď: ${choices[correct]}</div>`}<div class="muted">${explanation}</div></li>`).join('')}</ol><div class="actions">${action('Zopakovat test','id="retryQuiz"')}${link('Zpět na přehled','uvod','secondary')}</div></section>`;
+ }
+ const i = state.quizIndex;
+ const [prompt,choices] = quiz[i];
+ const count = state.answers.filter(v=>v!==null).length;
+ return head('Ověření znalostí','Znalostní test','Vyber vždy jednu odpověď. Mezi otázkami se můžeš vracet a své volby měnit až do odevzdání.')
+ + `<section class="panel"><p class="eyebrow" id="activityStatus">Zodpovězeno ${count} z ${quiz.length}</p><div id="questionJump">${jump(quiz,i,state.answers,'Výběr otázky')}</div><h2 id="activityTitle" tabindex="-1" style="scroll-margin-top:70px">Otázka ${i+1} z ${quiz.length}</h2>${options(prompt,choices,state.answers[i],false)}<div class="actions">${action('Předchozí',i===0?'disabled':'data-step="-1"','secondary')}${action('Další',i===quiz.length-1?'disabled':'data-step="1"','secondary')}${action('Vyhodnotit test',`id="submitQuiz" ${count===quiz.length?'':'disabled'}`)}</div><p id="quizHint" class="muted" style="margin-top:12px">${count===quiz.length?'Odpovědi jsou připravené k vyhodnocení.':'K vyhodnocení odpověz na všech 20 otázek.'}</p></section>`;
+}
+const renderers = {uvod:home,hipp:hippPage,jung:jungPage,eysenck:eyesPage,big:bigPage,situace:casePage,test:quizPage};
+function render() {
+ observer?.disconnect();
+ const [,name] = pages.find(([id])=>id===route);
+ $('crumb').innerHTML = `Učebna <span aria-hidden="true">/</span> <strong>${name}</strong>`;
+ $('obsah').innerHTML = renderers[route]();
+ if (['hipp','jung','eysenck'].includes(route)) updateDetail();
+ if (route==='situace') showCaseFeedback();
+ if (route==='big') {
+  drawRadar();
+  if (typeof ResizeObserver==='function') {
+   observer = new ResizeObserver(drawRadar);
+   observer.observe($('radar'));
+  }
+ }
+ updateChrome();
+}
+function go() {
+ const requested = location.hash.slice(1);
+ if (requested==='obsah') {
+  if (!route) {
+   route='uvod';
+   render();
+  }
+  $('obsah').focus();
+  return;
+ }
+ const next = pages.some(([id])=>id===requested) ? requested : 'uvod';
+ if (next===route) return;
+ const alreadyRendered = Boolean(route);
+ route=next;
+ render();
+ if (alreadyRendered) {
+  $('obsah').focus({preventScroll:true});
+  window.scrollTo(0,0);
+ }
+}
+window.addEventListener('hashchange',go);
+window.addEventListener('resize',drawRadar);
+$('obsah').addEventListener('click',event=>{
+ const button = event.target.closest('button');
+ if (!button) return;
+ if (button.hasAttribute('data-pick')) {
+  const field = {hipp:'hip',jung:'jung',eysenck:'eyes'}[route];
+  state[field]=Number(button.dataset.pick);
+  updateDetail();
+  save();
+ }
+ if (button.id==='complete') {
+  state.learned.push(route);
+  button.textContent='Kapitola dokončena';
+  button.disabled=true;
+  save();
+ }
+ if (button.id==='profileReset') {
+  state.values=Array(5).fill(50);
+  traits.forEach((_,i)=>{
+   $('trait'+i).value=50;
+   $('value'+i).value=50;
+  });
+  drawRadar();
+  save();
+ }
+ if (button.hasAttribute('data-step') || button.hasAttribute('data-jump')) {
+  const field = route==='situace'?'caseIndex':'quizIndex';
+  state[field]=button.hasAttribute('data-jump') ? Number(button.dataset.jump) : state[field]+Number(button.dataset.step);
+  save();
+  render();
+  $('activityTitle').focus();
+ }
+ if (button.id==='checkCase') {
+  const answer = $('obsah').querySelector('input[name=answer]:checked');
+  if (!answer || state.cases[state.caseIndex]!==null) return;
+  state.cases[state.caseIndex]=Number(answer.value);
+  const solved = state.cases.filter(v=>v!==null).length;
+  $('activityStatus').textContent=`Vyřešeno ${solved} z ${cases.length}`;
+  for (const radio of $('obsah').querySelectorAll('input[name=answer]')) radio.disabled=true;
+  const current = $('obsah').querySelector('[data-jump][aria-current]');
+  current.dataset.done='';
+  current.setAttribute('aria-label',`${state.caseIndex+1}, zodpovězeno`);
+  showCaseFeedback();
+  $('feedback').tabIndex=-1;
+  $('feedback').focus();
+  button.disabled=true;
+  save();
+ }
+ if (button.id==='submitQuiz' && state.answers.every(v=>v!==null)) {
+  state.submitted=true;
+  save();
+  render();
+  $('obsah').focus();
+  window.scrollTo(0,0);
+ }
+ if (button.id==='retryQuiz') {
+  state.answers=Array(quiz.length).fill(null);
+  state.quizIndex=0;
+  state.submitted=false;
+  save();
+  render();
+  $('obsah').focus();
+  window.scrollTo(0,0);
+ }
+});
+$('obsah').addEventListener('change',event=>{
+ const input = event.target;
+ if (input.name!=='answer') return;
+ if (route==='situace') $('checkCase').disabled=false;
+ if (route==='test' && !state.submitted) {
+  state.answers[state.quizIndex]=Number(input.value);
+  const count=state.answers.filter(v=>v!==null).length;
+  $('activityStatus').textContent=`Zodpovězeno ${count} z ${quiz.length}`;
+  $('questionJump').innerHTML=jump(quiz,state.quizIndex,state.answers,'Výběr otázky');
+  $('submitQuiz').disabled=count!==quiz.length;
+  if (count===quiz.length) $('quizHint').textContent='Odpovědi jsou připravené k vyhodnocení.';
+  save();
+ }
+});
+$('obsah').addEventListener('input',event=>{
+ if (!event.target.hasAttribute('data-trait')) return;
+ const i=Number(event.target.dataset.trait);
+ state.values[i]=Number(event.target.value);
+ $('value'+i).value=state.values[i];
+ drawRadar();
+ save();
+});
+$('reset').addEventListener('click',()=>{
+ $('resetDialog').returnValue='';
+ $('resetDialog').showModal();
+});
+$('resetDialog').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if (button) $('resetDialog').close(button.value);
+});
+$('resetDialog').addEventListener('close',()=>{
+ if ($('resetDialog').returnValue!=='reset') return;
+ state=fresh();
+ try { localStorage.removeItem(key); } catch {}
+ if (route==='uvod') {
+  render();
+  if (location.hash!=='#uvod') location.hash='uvod';
+  $('obsah').focus();
+  window.scrollTo(0,0);
+ } else location.hash='uvod';
+});
+go();
+</script>
+</body>
+</html>
