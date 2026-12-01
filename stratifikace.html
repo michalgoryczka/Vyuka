@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Stratifikace společnosti · Základy společenských věd</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--sub:#4c5a6e;--canvas:#eff2f8;--line:#dce2ed;--blue:#263dbc;--dark:#202e99;--lime:#e6fa8c;--white:#fff;--muted:#eaf0ff;--r:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a93c16;outline-offset:3px}h1:focus,h2:focus,[tabindex="-1"]:focus-visible{outline:3px solid #a93c16;outline-offset:5px}h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}h2{font-size:clamp(1.65rem,3vw,2.4rem)}h3{font-size:1.25rem}p:last-child{margin-bottom:0}ul,ol{padding-left:1.35rem}[hidden]{display:none!important}.skip{position:fixed;top:.5rem;left:.5rem;transform:translateY(-200%);z-index:10;background:white;padding:.7rem}.skip:focus{transform:none}
+.top{background:white;border-bottom:1px solid var(--line)}.top-inner{max-width:1440px;margin:auto;padding:.85rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.8rem;font-weight:780}.brand svg{flex:none}.brand small{display:block;color:var(--sub);font-weight:550}.frame{max-width:1440px;margin:auto;padding:2rem 2.5rem 3rem;display:grid;grid-template-columns:244px minmax(0,1fr);gap:2rem;align-items:start}.rail{position:sticky;top:1rem;display:grid;gap:1rem}.nav,.progress,.panel,.lesson-card,.activity{background:white;border:1px solid var(--line);border-radius:var(--r)}.nav{padding:.75rem}.label{margin:.25rem .55rem .6rem;color:var(--sub);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.nav a{display:flex;gap:.55rem;align-items:center;padding:.5rem .65rem;border-radius:10px;text-decoration:none;font-size:.88rem;font-weight:670;min-height:41px}.nav a:hover,.nav a[aria-current]{background:var(--muted);color:#182a99}.nav a[aria-current]{box-shadow:inset 3px 0 var(--blue)}.nav .num{font-variant-numeric:tabular-nums;color:var(--sub);width:1.27rem;flex:none}.nav .tick{margin-left:auto}.progress{padding:1rem}.progress .label{margin-left:0}.progress p{font-size:.85rem;margin:.5rem 0 0}progress{width:100%;height:.65rem;display:block;accent-color:var(--blue)}.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:24px;padding:clamp(1.5rem,4vw,3rem);background:var(--dark);color:white;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:1rem;min-height:350px}.hero p{color:#e9edff;max-width:40ch}.hero h1{font-size:clamp(2.7rem,5.3vw,5.3rem);letter-spacing:-.065em;margin:.22em 0;overflow-wrap:normal}.hero h1 span{display:block;color:var(--lime)}.hero .eyebrow{color:var(--lime)}.hero svg{width:100%;height:auto}.eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#253caf}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.56rem 1rem;border-radius:10px;border:1px solid transparent;text-decoration:none;font-weight:740;background:var(--blue);color:white;transition:background .15s,transform .15s}.btn:hover{background:#1b2c8f}.btn:active{transform:translateY(1px)}.btn.lime{background:var(--lime);color:#182337;margin-top:.7rem}.btn.lime:hover{background:#f1ffb5}.btn.secondary{border-color:var(--line);color:var(--ink);background:white}.btn.secondary:hover{background:var(--muted)}button:disabled{opacity:.79;cursor:default}.panel,.activity{padding:clamp(1rem,3vw,2rem);margin-top:1.15rem}.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:.9rem 0 0}.goals li{border-left:3px solid var(--blue);padding-left:.8rem}.section-title{margin:1.65rem 0 .9rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.lesson-card{padding:1rem;text-decoration:none;display:grid;gap:.36rem;align-content:start;transition:border-color .15s,background .15s}.lesson-card:hover{border-color:var(--blue);background:#f8faff}.lesson-card strong{line-height:1.23}.lesson-card small,.muted{color:var(--sub)}.lesson-card .num{color:var(--blue);font-size:.84rem;font-weight:800}.page-head{background:var(--dark);color:white;border-radius:24px;padding:clamp(1.25rem,4vw,2.65rem)}.page-head .eyebrow{color:var(--lime)}.page-head h1{font-size:clamp(2.2rem,4vw,3.8rem);margin:.14em 0 .21em}.page-head p:last-child{color:#edf0ff;max-width:62ch}.concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.concept{background:#f3f5fb;border-radius:13px;padding:1rem}.concept p{font-size:.96rem}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem;align-items:center}.note{border-left:4px solid var(--blue);background:var(--muted);padding:.75rem 1rem;margin:1rem 0;border-radius:0 9px 9px 0}.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:.85rem 0}.chip{padding:.44rem .75rem;min-height:44px;border-radius:100px;border:1px solid #b9c3d9;background:white;color:var(--ink);font-weight:650}.chip[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}.chart{list-style:none;padding:0;display:grid;gap:.55rem}.chart li{display:grid;grid-template-columns:6rem minmax(0,1fr) 4.7rem;align-items:center;gap:.6rem;font-weight:650}.track{height:1.2rem;background:#e8ecf5;border-radius:5px;overflow:hidden}.bar{height:100%;background:#6879ce;border-radius:5px;transition:width .25s}.chart .featured .bar{background:#253db1}.bar{transform-origin:left;animation:draw-bar .24s ease-out}@keyframes draw-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}.value{text-align:right;font-variant-numeric:tabular-nums}.exercise fieldset,.question{margin:.8rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;min-width:0}.exercise legend,.question legend{padding:0 .25rem;font-weight:750;max-width:100%}.choices{display:grid;gap:.38rem}.choice{display:flex;align-items:baseline;gap:.55rem;padding:.38rem .55rem;background:#f1f4fa;border-radius:8px;cursor:pointer}.choice:has(input:checked){background:#e5ebff}.choice input{margin:0;flex:none;accent-color:var(--blue)}.select-row{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}.select-row label{flex:1 1 11rem;font-weight:650}.select-row select{display:block;width:100%;min-height:44px;border:1px solid #7b88a4;border-radius:8px;background:white;color:var(--ink);padding:.35rem;margin-top:.2rem}.feedback:not(:empty),.score{padding:.75rem 1rem;border-radius:10px;background:var(--muted);margin:.8rem 0}.feedback p{margin:.35rem 0}.feedback .wrong{color:#80311c}.feedback .right{color:#205336}.question.missing{border:2px solid #a34626}.question .feedback:empty{display:none}.sources li{margin:.4rem 0}.score strong{display:block;font-size:1.65rem}.footer-note{margin-top:1.2rem;color:var(--sub);font-size:.9rem}.mobile-nav{display:none}
+@media(min-width:1051px) and (max-height:820px){.rail{position:static}}@media(max-width:1050px){.frame{grid-template-columns:195px minmax(0,1fr);gap:1rem;padding:1rem}.top-inner{padding:.75rem 1rem}.hero{grid-template-columns:1.3fr .8fr;min-height:290px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.frame{display:block}.rail{position:static;display:block;margin-bottom:1rem}.nav{display:none}.mobile-nav{display:block;background:white;border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;margin-bottom:.65rem}.mobile-nav summary{cursor:pointer;font-weight:730}.mobile-nav .nav{display:block;border:0;padding:.4rem 0 0}.mobile-nav .label{display:none}.progress{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .6rem;padding:.55rem .8rem;border-radius:12px}.progress .label,.progress progress,.progress #storage-note{grid-column:1/-1}.progress p{margin:0}.hero h1{font-size:clamp(2.45rem,8vw,4.2rem)}.hero{min-height:0}.goals{grid-template-columns:1fr}.brand small{display:none}}@media(max-width:450px){.hero{grid-template-columns:1fr}.hero svg{width:62%;justify-self:end;margin-top:-.6rem}.concepts{grid-template-columns:1fr}.chart li{grid-template-columns:5rem minmax(0,1fr) 4.3rem;gap:.35rem}.brand{font-size:.88rem;gap:.4rem}.top-inner .btn{font-size:.85rem;padding:.4rem .55rem}.brand svg{width:34px}.cards{gap:.55rem}.lesson-card{padding:.66rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="top"><div class="top-inner">
+<div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#263dbc"/><path d="M10 28l11 5 11-5M10 21l11 5 11-5M10 15l11-5 11 5-11 5z" fill="none" stroke="#e6fa8c" stroke-width="2.2" stroke-linejoin="round"/></svg><div>Stratifikace společnosti<small>Základy společenských věd</small></div></div>
+<button class="btn secondary" id="reset" type="button">Začít znovu</button>
+</div></header>
+<div class="frame"><aside class="rail" aria-label="Navigace a pokrok">
+<nav class="nav" id="desktop-nav" aria-label="Obsah kurzu"></nav>
+<details class="mobile-nav"><summary>Přejít na sekci</summary><nav class="nav" id="mobile-nav" aria-label="Obsah kurzu"></nav></details>
+<section class="progress" aria-label="Pokrok v kurzu"><p class="label">Můj pokrok</p><progress id="progress" max="9" value="0" aria-label="Dokončené lekce a aktivity"></progress><p id="lesson-progress" aria-live="polite">Lekce 0 / 6</p><p id="activity-progress" aria-live="polite">Aktivity 0 / 3</p><p id="storage-note" hidden>Uložení není dostupné. Pokrok vydrží do zavření stránky.</p></section>
+</aside><main id="obsah" tabindex="-1">
+<section id="uvod">
+<div class="hero"><div><p class="eyebrow">Sociologie · Gymnázium</p><h1 tabindex="-1">Stratifikace <span>společnosti</span></h1><p>Co určuje naše postavení ve společnosti a kdy se může změnit? Prozkoumej vrstvy, nerovnosti a životní šance.</p><a class="btn lime" href="#lekce-1">Začít první lekci</a></div>
+<svg viewBox="0 0 400 325" role="img" aria-labelledby="illustration-title"><title id="illustration-title">Postavy na různých úrovních tří průsvitných společenských vrstev</title>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#8898f2"/></pattern><g id="person"><circle cy="-34" r="7" fill="currentColor"/><path d="M-15-9c2-20 28-20 30 0z" fill="currentColor" stroke="#202e99" stroke-width="1.5"/></g></defs>
+<rect x="4" y="12" width="390" height="296" rx="24" fill="url(#grid)" opacity=".55"/>
+<path d="M56 237l145-59 146 59-146 59z" fill="#5a70e6" stroke="#a3b3ff" stroke-width="2"/><path d="M56 237v13l145 59 146-59v-13l-146 59z" fill="#364ec5" stroke="#a3b3ff" stroke-width="2"/>
+<path d="M56 172l145-59 146 59-146 59z" fill="#7e93ff" stroke="#bbc7ff" stroke-width="2"/><path d="M56 172v13l145 59 146-59v-13l-146 59z" fill="#5269df" stroke="#bbc7ff" stroke-width="2"/>
+<path d="M56 106l145-59 146 59-146 59z" fill="#c1cdff" stroke="#e0e6ff" stroke-width="2"/><path d="M56 106v13l145 59 146-59v-13l-146 59z" fill="#8da0fa" stroke="#e0e6ff" stroke-width="2"/>
+<g style="color:#e6fa8c"><use href="#person" x="202" y="88"/><use href="#person" x="111" y="168"/><use href="#person" x="280" y="251"/></g><g style="color:#fff"><use href="#person" x="259" y="112"/><use href="#person" x="154" y="117"/><use href="#person" x="120" y="242"/><use href="#person" x="294" y="179"/></g>
+<path d="M30 226v-71m-7 8 7-8 7 8M370 189v-73m-7 8 7-8 7 8" stroke="#e6fa8c" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="4 5"/>
+</svg></div>
+<section class="panel"><h2>Co se naučíš</h2><ul class="goals"><li>Vysvětlit, jak nerovnosti ovlivňují sociální postavení a jak se liší status od role.</li><li>Porovnat čtyři modely stratifikace a rozlišit Marxův a Weberův pohled na třídy.</li><li>Určit typ sociální mobility a rozpoznat, co ovlivňuje životní šance.</li></ul></section>
+<h2 class="section-title">Výukové lekce</h2><div class="cards" id="cards"></div>
+</section>
+<div id="lesson-pages"></div>
+<section id="test" hidden><header class="page-head"><p class="eyebrow">Ověření znalostí</p><h1 tabindex="-1">Závěrečný test</h1><p>Deset otázek. V každé vyber jednu odpověď. Situace v otázkách jsou modelové.</p></header><div class="panel"><div id="test-score" class="score" tabindex="-1" hidden></div><form id="quiz"><div id="questions"></div><div class="feedback" id="test-warning" role="alert"></div><div class="actions"><button class="btn" type="submit" id="submit-test">Vyhodnotit test</button><button class="btn secondary" type="button" id="repeat" hidden>Zopakovat test</button><a class="btn secondary" href="#shrnuti">Přejít na shrnutí</a></div></form></div></section>
+<section id="shrnuti" hidden><header class="page-head"><p class="eyebrow">Závěr kurzu</p><h1 tabindex="-1">Shrnutí</h1><p>Vrať se k pojmům, které pomáhají vysvětlit, proč se postavení a životní šance lidí liší.</p></header><div class="panel"><h2>Co si odnést</h2><ul>
+<li><strong>Stratifikace</strong> je trvalejší hierarchie spojená s nerovným přístupem ke zdrojům, vlivu a uznání.</li>
+<li><strong>Status</strong> označuje postavení. <strong>Role</strong> označuje očekávané chování spojené s postavením.</li>
+<li><strong>Otroctví, kasty, stavy a třídy</strong> se liší právy i možnostmi měnit postavení. Jejich prvky se mohou překrývat.</li>
+<li><strong>Marx</strong> klade důraz na vlastnictví výrobních prostředků. <strong>Weber</strong> zkoumá tržní postavení, prestiž a moc včetně organizovaného prosazování zájmů.</li>
+<li><strong>Mobilitu</strong> určujeme podle směru a podle toho, koho v čase srovnáváme. <strong>Životní šance</strong> formují individuální jednání i podmínky, ve kterých člověk žije.</li></ul><div id="summary-score" class="score"></div><a class="btn" href="#test">Otevřít závěrečný test</a></div>
+<div class="panel sources"><h2>Použité zdroje</h2><ul><li>ŠTĚPAŘ, Václav. <cite>Sociální stratifikace</cite>. Říjen 2013, VY_6_INOVACE_1.ZSV.6. Dodaná prezentace a výchozí podklad pro čtyři stratifikační systémy.</li><li>MARX, Karl. <cite>Kapitál</cite>, sv. I (1867), oddíly o pracovní síle a výrobě. Vztah mezi vlastníky kapitálu a námezdními pracovníky.</li><li>WEBER, Max. <cite>Hospodářství a společnost</cite> (1922), pasáže o třídách, stavech a stranách. Ekonomické postavení, prestiž a organizovaná moc.</li><li>OPENSTAX. <cite>Introduction to Sociology 3e</cite> (2021), kap. 9. Stratifikační systémy a sociální mobilita.</li></ul><p>Údaje v diagramu jsou hypotetické. Aplikace nepoužívá převzaté statistiky.</p></div></section>
+<p class="footer-note">Pokrok se ukládá pouze v tomto prohlížeči, pokud to jeho nastavení umožňuje.</p>
+<noscript><p class="note">Pro lekce a interaktivní aktivity povol v prohlížeči JavaScript.</p></noscript>
+</main></div>
+<script>
+'use strict';
+const lessons = [
+  {title:'Nerovnosti a vrstvy', lead:'Proč může stejný člověk v jednom žebříčku stát vysoko a v jiném nízko?',
+    cards:[
+      ['Stratifikace a nerovnost','Sociální stratifikace je trvalejší hierarchické uspořádání společnosti do vrstev. Opírá se o sociální nerovnosti, tedy o nerovný přístup ke zdrojům, službám a možnostem. Modelový příklad: některé rodiny mohou dlouhodobě platit doučování a jiné na něj nedosáhnou. Rozdíl ve zdrojích se tak může promítnout do vzdělání.'],
+      ['Příjem a majetek','Příjem je tok peněz za určité období, například měsíční mzda. Majetek je to, co člověk vlastní, například byt nebo úspory. Modelově může mít nájemník vyšší mzdu než soused, který vlastní dům a má nižší příjem.'],
+      ['Vzdělání a prestiž','Vzdělání zahrnuje znalosti i kvalifikaci, například výuční list nebo diplom. Prestiž je míra společenského uznání. Modelově může být záchranářka ve svém okolí uznávaná i při nižší mzdě než obchodní manažer.'],
+      ['Moc a zdroje nerovností','Moc je možnost ovlivňovat rozhodování, třeba když zastupitelé hlasují o rozpočtu. Nerovnosti mohou vznikat i odlišným odměňováním práce, děděním nebo diskriminací. Modelově může stejně kvalifikovaného uchazeče znevýhodnit předsudek zaměstnavatele vůči jeho původu.']
+    ], activity:'diagram'},
+  {title:'Status a role', lead:'Jedna osoba může zastávat několik postavení a každé s sebou nese jiná očekávání.',
+    cards:[
+      ['Sociální status','Sociální status je postavení člověka ve skupině nebo společnosti. V modelové situaci je Klára ve škole studentkou a v oddíle kapitánkou. Každé postavení se vztahuje k jinému prostředí.'],
+      ['Připsaná složka statusu','Vychází z okolností, které si člověk pro dané postavení nevybral. Modelově se dítě narodí do rodiny s určitým společenským postavením a v historickém stavovském systému může podle původu zdědit privilegia.'],
+      ['Získaná složka statusu','Vzniká během života například vzděláním, prací nebo volbou do funkce. Klára získala pozici kapitánky volbou týmu. Možnost o funkci usilovat ovlivňuje i to, zda má kde trénovat.'],
+      ['Sociální role','Role je očekávané chování spojené se statusem. Od Kláry jako kapitánky tým čeká, že ho bude zastupovat a předá pokyny trenéra. Kapitánka je status, zastupování týmu je součást role.']
+    ]},
+  {title:'Modely stratifikace', lead:'Čtyři modely ukazují, jak mohou pravidla, původ a zdroje určovat práva i možnosti přechodu.',
+    cards:[
+      ['Otroctví','Zotročovaní lidé jsou nuceni pracovat a v otrokářských systémech s nimi jiní nakládají jako s majetkem. V antickém Římě mohl vlastník některé zotročené lidi propustit. Přechod ke svobodě byl omezený a často závisel na rozhodnutí vlastníka.'],
+      ['Kasty','Postavení se v kastovních systémech zpravidla dědí. Sňatky uvnitř skupiny mohou hranice udržovat. V Indii tradiční varny označují široké kategorie, například bráhmany spojované s kněžstvím. Džáti jsou konkrétní dědičné skupiny. Dalité byli tradičně vyčleňováni mimo čtyři varny. Jednotlivec tradičně měnil příslušnost jen velmi obtížně, ale vzdělání či zaměstnání mohou měnit jeho ekonomické postavení.'],
+      ['Stavy','Stavy jsou historické skupiny s právně či zvykově odlišnými právy a povinnostmi. V části předmoderní Evropy měla například šlechta privilegia, která běžní poddaní neměli. Přechod omezoval původ, výjimečně jej umožnilo třeba povýšení do šlechtického stavu. Konkrétní složení stavů se lišilo podle země a doby.'],
+      ['Sociální třídy','Třídy sdružují lidi s podobným ekonomickým postavením, například podle zdrojů obživy, vlastnictví či tržních možností. Modelově může zaměstnanec postupně získat kapitál a stát se majitelem firmy. Přechod je možný v obou směrech a ovlivňuje ho přístup ke zdrojům. Samotné povolání k zařazení nestačí.']
+    ], note:'Modely pomáhají porovnávat společnosti. Jedna společnost může kombinovat různé prvky. Například v novověkých Spojených státech vedle sebe před zrušením otroctví existovaly trhy s placenou prací i nucená práce zotročených lidí.'},
+  {title:'Marx a Weber', lead:'Jak by dva sociologové vysvětlili rozdíly mezi lidmi v jednom městě?',
+    cards:[
+      ['Marx · výrobní prostředky','Výrobní prostředky jsou zdroje potřebné k výrobě, například továrna a její stroje. V Marxově rozboru kapitalismu kapitalisté tyto prostředky vlastní. Námezdní pracovníci se živí prodejem své pracovní síly. Modelově továrník vlastní výrobní linku a operátor na ní pracuje za mzdu. Jejich zájmy se mohou střetnout při vyjednávání o mzdách.'],
+      ['Weber · třída','Třída u Webera souvisí s postavením na trhu a ekonomickými šancemi. Modelově může mít žádaná programátorka silnější vyjednávací pozici než jiný zaměstnanec, i když ani jeden nevlastní firmu.'],
+      ['Weber · status','Status v tomto pojetí zdůrazňuje společenskou úctu a uznání. Modelově může mít místní učitelka vysokou prestiž díky své práci a současně nižší příjem než méně uznávaný investor.'],
+      ['Weber · moc a strana','Moc je možnost prosadit svou vůli i přes odpor druhých. Strana v širším Weberově smyslu je organizované uskupení, které chce získat vliv při prosazování zájmů. Modelově může spolek nájemníků společně usilovat o změnu pravidel pronájmů. Politická strana je jedním příkladem takové organizace.']
+    ]},
+  {title:'Sociální mobilita', lead:'Při každém srovnání si polož dvě otázky. Co se změnilo a koho s kým srovnávám?',
+    cards:[
+      ['Horizontální mobilita','Člověk mění pozici na přibližně stejné úrovni. Modelově učitel přejde na stejnou pozici do jiné školy při podobném příjmu, prestiži a odpovědnosti.'],
+      ['Vertikální mobilita','Postavení se posouvá nahoru nebo dolů podle sledovaného kritéria. Modelově je povýšení se zvýšením pravomocí vzestupné. Přechod z vedení týmu na místo s menším vlivem je podle pravomocí sestupný.'],
+      ['Vnitrogenerační mobilita','Srovnává postavení téhož člověka v různých fázích života. Modelově porovnáme pozici Petry při nástupu do firmy s její pozicí po povýšení.'],
+      ['Mezigenerační mobilita','Srovnává postavení různých generací, například rodičů a dětí v obdobném věku. Modelově dcera dosáhla vysoké školy, zatímco rodiče měli v jejím věku dokončenou střední školu. Ve vzdělání jde o vzestup.']
+    ],activity:'mobility'},
+  {title:'Životní šance', lead:'Dva studenti mohou mít stejný cíl a přitom různé možnosti, jak k němu dojít.',
+    cards:[
+      ['Životní šance','Jsou to možnosti dosáhnout určitých výsledků, například studovat, získat stabilní práci nebo najít vhodné bydlení. Modelově může student s dostupnou dopravou zvažovat více škol. Příležitost sama úspěch nezaručuje.'],
+      ['Individuální faktory','Souvisí s jednáním a dovednostmi člověka. Modelově si student rozvrhne přípravu na přijímací zkoušky a procvičuje úlohy, které mu dělají potíže.'],
+      ['Strukturální faktory','Vycházejí z širších podmínek, jako jsou rodinné zdroje, nabídka škol a práce, pravidla nebo přístupnost dopravy. Modelově má student z rodiny s úsporami možnost zaplatit si dojíždění a školní vybavení.'],
+      ['Vzdělání a rodinné zázemí','Vzdělání může otevřít přístup k zaměstnání, například když je k výkonu profese potřeba diplom. Rodinné zázemí ovlivňuje podmínky k jeho získání. Modelově může rodina pomoci s výběrem oboru, poskytnout klidné místo k učení nebo přispět na bydlení.']
+    ],activity:'factors'}
+];
+
+const dimensions = [
+  ['Příjem','tis. Kč za měsíc',[38,75,47,55],80,'Měsíční příjem v tisících korun'],
+  ['Majetek','mil. Kč',[0.3,1.1,4.7,2.4],5,'Majetek po odečtení dluhů v milionech korun'],
+  ['Vzdělání','z 5',[5,3,2,4],5,'Modelová škála vzdělání: 1 základní, 2 vyučení, 3 maturita, 4 bakalářské, 5 magisterské a vyšší'],
+  ['Moc','z 5',[2,4,1,5],5,'Modelová škála vlivu v místní komunitě: 1 nízký, 5 vysoký'],
+  ['Prestiž','z 5',[5,3,2,4],5,'Modelová škála uznání v místní komunitě: 1 nízké, 5 vysoké']
+];
+const mobility = [
+  ['Petra v téže firmě postoupila z řadové pozice do vedení. Získala větší pravomoci.',1,0,'Pravomoci Petry vzrostly. Srovnáváme dvě pozice téže osoby.'],
+  ['Adam má ve 30 letech práci s nižším příjmem než jeho rodiče ve stejném věku, po zohlednění cen.',2,1,'Podle srovnatelného příjmu postavení kleslo. Srovnáváme Adama a generaci jeho rodičů.'],
+  ['Nela přešla do jiné knihovny na obdobnou pozici se stejnou odměnou a odpovědností.',0,0,'Změnila se knihovna, úroveň sledovaných znaků zůstala stejná. Sledujeme jednu osobu.']
+];
+const factors = [
+  ['Samuel si naplánoval přípravu na maturitu a pravidelně procvičuje matematiku.',0,'Organizace přípravy a procvičování jsou Samuelovo jednání.'],
+  ['Z obce jede k nejbližší střední škole první autobus až po začátku vyučování.',1,'Nabídka veřejné dopravy je širší podmínka, která omezuje dostupnost školy.'],
+  ['Ema se rozhodla podávat přihlášky na více oborů.',0,'Rozšířit okruh přihlášek je Emino rozhodnutí.'],
+  ['Adamova rodina má úspory, ze kterých může hradit bydlení u školy.',1,'Rodinný majetek je zdroj, který Adam má díky rodinnému zázemí.']
+];
+const questions = [
+  ['Která situace nejlépe ilustruje sociální stratifikaci?',['Žáci mají různé oblíbené barvy.','Skupiny mají dlouhodobě nerovný přístup ke vzdělání a rozhodování.','Lidé se liší v oblíbených sportech.'],1,'Stratifikace znamená hierarchii opřenou o trvalejší sociální nerovnosti.'],
+  ['Jana má vyšší mzdu, Pavel má větší úspory a vlastní byt. Které tvrzení odpovídá situaci?',['Jana má vyšší příjem a Pavel větší majetek.','Pavel má vyšší příjem, protože vlastní byt.','Mzda i byt jsou ukazatele měsíčního příjmu.'],0,'Mzda je příjem za období. Úspory a byt jsou majetek.'],
+  ['Tereza byla zvolena předsedkyní třídy a očekává se, že ji bude zastupovat. Co je její role?',['Volba do funkce.','Postavení předsedkyně.','Očekávané zastupování třídy.'],2,'Předsedkyně je získaný status. Zastupování třídy patří k očekávanému chování, tedy k roli.'],
+  ['Který příklad nejlépe vystihuje připsanou složku statusu?',['Získání diplomu.','Zdědění šlechtického postavení narozením.','Volba do zastupitelstva.'],1,'Postavení připisované podle původu člověk získává bez vlastního rozhodnutí či výkonu.'],
+  ['Ve které dvojici jsou správně spojené model a jeho typický znak?',['Otroctví a svobodná pracovní smlouva.','Kasty a pravidelný volný přechod mezi skupinami.','Stavy a právně nebo zvykově odlišná privilegia.'],2,'Ve stavovském uspořádání mohou mít například příslušníci šlechty zvláštní práva.'],
+  ['Ředitel pracuje za mzdu a firmu se stroji vlastní investorka. Co by v Marxově rozboru odlišovalo jejich třídní pozici?',['Vlastnictví výrobních prostředků a vztah k námezdní práci.','Pouze uznání, kterého se jim dostává.','Oblíbenost v místní komunitě.'],0,'Rozhodující je vztah k výrobním prostředkům. V tomto příkladu ředitel práci prodává a investorka firmu vlastní.'],
+  ['Obyvatelé se sdružili, aby ovlivnili rozhodování o místní dopravě. Který Weberův pojem to ilustruje?',['Získaný status.','Strana jako organizované prosazování zájmů.','Třída jako sdílené postavení na trhu.'],1,'Sdružení využívá organizované jednání k získání vlivu na rozhodnutí. To odpovídá širšímu Weberovu pojetí strany.'],
+  ['Karel přešel do jiné pobočky na místo s podobnou mzdou a pravomocemi. O jakou mobilitu jde?',['Sestupnou mezigenerační.','Vzestupnou vnitrogenerační.','Horizontální vnitrogenerační.'],2,'Mění se pracoviště při podobné úrovni postavení a srovnáváme Karla se stejnou osobou dříve.'],
+  ['Dcera získala ve stejném věku vyšší vzdělání než oba rodiče. Jaký typ mobility to ukazuje ve vzdělání?',['Vzestupnou mezigenerační.','Horizontální mezigenerační.','Sestupnou vnitrogenerační.'],0,'Dosažené vzdělání je vyšší a srovnávají se dvě generace.'],
+  ['Co je v příběhu o přípravě na přijímací zkoušky strukturální faktor?',['Uchazečka si opakuje učivo každý den.','V místě bydliště chybí pravidelná doprava ke škole.','Uchazečka si stanovila studijní cíl.'],1,'Dopravní dostupnost ovlivňuje přístup ke vzdělání bez ohledu na osobní rozhodnutí uchazečky.']
+];
+const $ = id => document.getElementById(id);
+const storageKey = 'stratifikace-kurz-v1';
+const initial = () => ({lessons:[], activities:[], answers:questions.map(() => null), graded:false});
+let state = initial();
+let storageAvailable = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  localStorage.setItem(storageKey, JSON.stringify(saved ?? state));
+  if (saved && Array.isArray(saved.lessons) && Array.isArray(saved.activities) &&
+      Array.isArray(saved.answers) && saved.answers.length === questions.length) {
+    state = {
+      lessons:[...new Set(saved.lessons.filter(i => Number.isInteger(i) && lessons[i]))],
+      activities:[...new Set(saved.activities.filter(id => ['diagram','mobility','factors'].includes(id)))],
+      answers:saved.answers.map((value,i) => Number.isInteger(value) && questions[i][1][value] !== undefined ? value : null),
+      graded:saved.graded === true
+    };
+    state.graded &&= state.answers.every(answer => answer !== null);
+  }
+} catch {
+  storageAvailable = false;
+}
+$('storage-note').hidden = storageAvailable;
+function save() {
+  if (!storageAvailable) return;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    storageAvailable = false;
+    $('storage-note').hidden = false;
+  }
+}
+function choices(name, options) {
+  return '<div class="choices">' + options.map((option,i) =>
+    `<label class="choice"><input type="radio" name="${name}" value="${i}"><span>${option}</span></label>`
+  ).join('') + '</div>';
+}
+function select(label,name,options) {
+  return `<label>${label}<select name="${name}"><option value="">Vyber možnost</option>${options.map((option,i) => `<option value="${i}">${option}</option>`).join('')}</select></label>`;
+}
+const directions = ['Horizontální','Vertikální vzestupná','Vertikální sestupná'];
+const periods = ['Vnitrogenerační (během života)','Mezigenerační'];
+const factorTypes = ['Individuální','Strukturální'];
+const activityContent = {
+  diagram:`<h2>Stejná osoba, různé pořadí</h2><p>Modelové osoby a hypotetická data. Přepínej kritéria a sleduj zvýrazněnou Janu. Délka pruhu ukazuje hodnotu v rámci právě zvoleného kritéria.</p>
+    <div class="chips" role="group" aria-label="Rozměr nerovnosti">${dimensions.map(([name],i) => `<button class="chip" type="button" data-dimension="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>
+    <div id="chart-region" aria-live="polite"></div><form class="exercise" id="diagram-form">
+    <fieldset><legend>V čem je Jana v této skupině první?</legend>${choices('dimension-answer',['V příjmu a majetku','Ve vzdělání a prestiži','V moci a příjmu'])}</fieldset>
+    <button class="btn" type="submit">Vyhodnotit diagram</button><div class="feedback" aria-live="polite"></div></form>`,
+  mobility:`<h2>Urči typ mobility</h2><p>Modelové scénáře. U každého vyber směr změny i to, koho v čase srovnáváme.</p><form class="exercise" id="mobility-form">
+    ${mobility.map(([story],i) => `<fieldset><legend>${i+1}. ${story}</legend><div class="select-row">${select('Směr změny','direction'+i,directions)}${select('Koho srovnáváme','period'+i,periods)}</div></fieldset>`).join('')}
+    <button class="btn" type="submit">Vyhodnotit scénáře</button><div class="feedback" aria-live="polite"></div></form>`,
+  factors:`<h2>Co ovlivňuje šance?</h2><p>Modelové situace. U každé urči typ popsaného faktoru. V životě mohou oba typy působit současně.</p><form class="exercise" id="factors-form">
+    ${factors.map(([story],i) => `<fieldset><legend>${i+1}. ${story}</legend>${choices('factor'+i,factorTypes)}</fieldset>`).join('')}
+    <button class="btn" type="submit">Vyhodnotit faktory</button><div class="feedback" aria-live="polite"></div></form>`
+};
+
+const pages = [['uvod','Úvod'],...lessons.map(({title},i) => ['lekce-'+(i+1),title,i]),['test','Závěrečný test'],['shrnuti','Shrnutí a zdroje']];
+const nav = '<p class="label">Obsah kurzu</p>' + pages.map(([id,title,i]) =>
+  `<a href="#${id}"><span class="num" aria-hidden="true">${i === undefined ? '·' : String(i+1).padStart(2,'0')}</span>${title}<span class="tick"></span></a>`
+).join('');
+$('desktop-nav').innerHTML = nav;
+$('mobile-nav').innerHTML = nav;
+$('cards').innerHTML = lessons.map(({title,lead},i) =>
+  `<a class="lesson-card" href="#lekce-${i+1}"><span class="num">Lekce ${i+1}</span><strong>${title}</strong><small>${lead}</small><small class="card-status"></small></a>`
+).join('');
+$('lesson-pages').innerHTML = lessons.map(({title,lead,cards,note,activity},i) => {
+  const [next,nextTitle] = pages[i+2];
+  return `<section id="lekce-${i+1}" hidden>
+    <header class="page-head"><p class="eyebrow">Lekce ${i+1} z ${lessons.length}</p><h1 tabindex="-1">${title}</h1><p>${lead}</p></header>
+    <div class="panel"><h2>Základní pojmy</h2><div class="concepts">${cards.map(([term,description]) => `<div class="concept"><h3>${term}</h3><p>${description}</p></div>`).join('')}</div>
+    ${note ? `<p class="note">${note}</p>` : ''}</div>
+    ${activity ? `<div class="activity"><p class="eyebrow">Aktivita</p>${activityContent[activity]}<p class="muted" id="${activity}-status"></p></div>` : ''}
+    <div class="actions"><button type="button" class="btn complete" data-lesson="${i}">Označit lekci jako dokončenou</button><a class="btn secondary" href="#${next}">${nextTitle}</a></div>
+  </section>`;
+}).join('');
+
+$('questions').innerHTML = questions.map(([prompt,options],i) =>
+  `<fieldset class="question"><legend>${i+1}. ${prompt}</legend>${choices('q'+i,options)}<div class="feedback"></div></fieldset>`
+).join('');
+
+const navLinks = [...document.querySelectorAll('.nav a')];
+const completeButtons = [...document.querySelectorAll('.complete')];
+const cardStatuses = [...document.querySelectorAll('.card-status')];
+const quizFields = [...document.querySelectorAll('.question')];
+const activityIds = ['diagram','mobility','factors'];
+const czech = new Intl.NumberFormat('cs-CZ');
+let dimension = 0;
+
+function showPage(moveFocus = false) {
+  const id = pages.find(([item]) => location.hash === '#'+item)?.[0] ?? 'uvod';
+  pages.forEach(([item]) => { $(item).hidden = item !== id; });
+  navLinks.forEach(link => {
+    if (link.hash === '#'+id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  document.querySelector('.mobile-nav').open = false;
+  if (moveFocus) {
+    $(id).querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function updateProgress() {
+  $('progress').value = state.lessons.length + state.activities.length;
+  $('lesson-progress').textContent = 'Lekce ' + state.lessons.length + ' / ' + lessons.length;
+  $('activity-progress').textContent = 'Aktivity ' + state.activities.length + ' / ' + activityIds.length;
+  completeButtons.forEach((button,i) => {
+    const done = state.lessons.includes(i);
+    button.textContent = done ? '✓ Lekce dokončena' : 'Označit lekci jako dokončenou';
+    button.setAttribute('aria-disabled',String(done));
+    cardStatuses[i].textContent = done ? '✓ Dokončeno' : '';
+  });
+  navLinks.forEach(link => {
+    const index = pages.find(([id]) => '#'+id === link.hash)?.[2];
+    const tick = link.querySelector('.tick');
+    tick.textContent = state.lessons.includes(index) ? '✓' : '';
+    tick.setAttribute('aria-label',tick.textContent ? 'Dokončeno' : '');
+  });
+  activityIds.forEach(id => {
+    $(id+'-status').textContent = state.activities.includes(id) ? '✓ Aktivita započítána do pokroku' : '';
+  });
+}
+function drawChart() {
+  const [name,unit,values,max,description] = dimensions[dimension];
+  const people = ['Jana','David','Marek','Lucie'];
+  const ranking = people.map((person,i) => ({person,value:values[i]})).sort((a,b) => b.value-a.value);
+  $('chart-region').innerHTML = `<p><strong>${name}</strong> · ${description}</p>
+    <ol class="chart" aria-label="Pořadí od nejvyšší hodnoty">
+    ${ranking.map(({person,value},i) => `<li class="${person === 'Jana' ? 'featured' : ''}"><span>${i+1}. ${person}</span><div class="track" aria-hidden="true"><div class="bar" style="width:${100*value/max}%"></div></div><span class="value">${czech.format(value)} <span class="muted">${dimension === 0 ? 'tis.' : unit}</span></span></li>`).join('')}
+    </ol><p>Jana je podle tohoto kritéria na <strong>${ranking.findIndex(({person}) => person === 'Jana')+1}. místě ze 4</strong>.</p>`;
+  document.querySelectorAll('.chip').forEach(button => button.setAttribute('aria-pressed',String(Number(button.dataset.dimension) === dimension)));
+}
+function getValue(form,name) {
+  const control = form.elements[name];
+  return control.value === '' ? null : Number(control.value);
+}
+function feedback(correct,message) {
+  return `<p><strong class="${correct ? 'right' : 'wrong'}">${correct ? 'Správně.' : 'Chyba.'}</strong> ${message}</p>`;
+}
+const graders = {
+  diagram(form) {
+    const answer = getValue(form,'dimension-answer');
+    return answer === null ? null : feedback(answer === 1,'Jana má nejvyšší modelové vzdělání a prestiž (5 z 5). V příjmu i majetku je čtvrtá, v moci třetí.');
+  },
+  mobility(form) {
+    const answers = mobility.map((_,i) => [getValue(form,'direction'+i),getValue(form,'period'+i)]);
+    if (answers.flat().includes(null)) return null;
+    return mobility.map(([,direction,period,why],i) => {
+      const [chosenDirection,chosenPeriod] = answers[i];
+      const details = `Směr: ${directions[direction].toLowerCase()} (${chosenDirection === direction ? 'správně' : 'chyba'}). Srovnání: ${periods[period].toLowerCase()} (${chosenPeriod === period ? 'správně' : 'chyba'}).`;
+      return feedback(chosenDirection === direction && chosenPeriod === period,`${i+1}. ${details} ${why}`);
+    }).join('');
+  },
+  factors(form) {
+    const answers = factors.map((_,i) => getValue(form,'factor'+i));
+    if (answers.includes(null)) return null;
+    return factors.map(([,type,why],i) => feedback(answers[i] === type,`${i+1}. ${factorTypes[type]} faktor. ${why}`)).join('');
+  }
+};
+activityIds.forEach(id => {
+  const form = $(id+'-form');
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    const result = graders[id](form);
+    form.querySelector('.feedback').innerHTML = result ?? '<p>Doplň odpovědi ve všech částech aktivity.</p>';
+    if (result === null) return;
+    if (!state.activities.includes(id)) state.activities.push(id);
+    save();
+    updateProgress();
+  });
+});
+
+function updateQuiz() {
+  $('test-score').hidden = !state.graded;
+  $('submit-test').hidden = state.graded;
+  $('repeat').hidden = !state.graded;
+  quizFields.forEach((field,i) => {
+    field.disabled = state.graded;
+    field.classList.remove('missing');
+    field.querySelectorAll('input').forEach((input,j) => { input.checked = j === state.answers[i]; });
+    const [,options,correct,why] = questions[i];
+    field.querySelector('.feedback').innerHTML = state.graded
+      ? feedback(state.answers[i] === correct,`Tvoje odpověď: ${options[state.answers[i]]} Správná odpověď: ${options[correct]} ${why}`)
+      : '';
+  });
+  const count = questions.filter((question,i) => question[2] === state.answers[i]).length;
+  const result = count + ' / ' + questions.length + ' správně (' + Math.round(100*count/questions.length) + ' %)';
+  $('test-score').innerHTML = '<strong>'+result+'</strong>Vysvětlení najdeš u každé otázky.';
+  $('summary-score').textContent = state.graded ? 'Výsledek závěrečného testu: '+result : 'Závěrečný test zatím nebyl vyhodnocen.';
+}
+$('quiz').addEventListener('change',event => {
+  if (!event.target.matches('input[type="radio"]') || state.graded) return;
+  const index = Number(event.target.name.slice(1));
+  state.answers[index] = Number(event.target.value);
+  quizFields[index].classList.remove('missing');
+  $('test-warning').textContent = '';
+  save();
+});
+$('quiz').addEventListener('submit',event => {
+  event.preventDefault();
+  if (state.graded) return;
+  const missing = state.answers.flatMap((answer,i) => answer === null ? [i] : []);
+  if (missing.length) {
+    $('test-warning').textContent = 'Nezodpovězené otázky: ' + missing.map(i => i+1).join(', ') + '. Doplň je před vyhodnocením.';
+    missing.forEach(i => quizFields[i].classList.add('missing'));
+    quizFields[missing[0]].querySelector('input').focus();
+    return;
+  }
+  $('test-warning').textContent = '';
+  state.graded = true;
+  save();
+  updateQuiz();
+  $('test-score').focus();
+});
+$('repeat').addEventListener('click',() => {
+  state.answers = initial().answers;
+  state.graded = false;
+  $('test-warning').textContent = '';
+  save();
+  updateQuiz();
+  quizFields[0].querySelector('input').focus();
+});
+$('reset').addEventListener('click',() => {
+  if (!window.confirm('Opravdu chceš začít znovu? Smaže se pokrok všech lekcí a aktivit i odpovědi a výsledek testu.')) return;
+  state = initial();
+  try { localStorage.removeItem(storageKey); }
+  catch {
+    storageAvailable = false;
+    $('storage-note').hidden = false;
+  }
+  document.querySelectorAll('form').forEach(form => form.reset());
+  document.querySelectorAll('.exercise .feedback').forEach(box => { box.textContent = ''; });
+  $('test-warning').textContent = '';
+  dimension = 0;
+  drawChart();
+  updateProgress();
+  updateQuiz();
+  if (location.hash === '#uvod') showPage(true);
+  else location.hash = 'uvod';
+});
+completeButtons.forEach((button,i) => button.addEventListener('click',() => {
+  if (state.lessons.includes(i)) return;
+  state.lessons.push(i);
+  save();
+  updateProgress();
+}));
+document.querySelectorAll('.chip').forEach(button => button.addEventListener('click',() => {
+  dimension = Number(button.dataset.dimension);
+  drawChart();
+}));
+window.addEventListener('hashchange',() => {
+  if (location.hash === '#obsah') return;
+  showPage(true);
+});
+document.querySelector('.skip').addEventListener('click',event => {
+  event.preventDefault();
+  $('obsah').focus();
+});
+navLinks.forEach(link => link.addEventListener('click',event => {
+  if (link.getAttribute('aria-current') !== 'page') return;
+  event.preventDefault();
+  showPage(true);
+}));
+drawChart();
+updateProgress();
+updateQuiz();
+showPage();
+</script>
+</body>
+</html>
