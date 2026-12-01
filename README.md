@@ -1,4 +1,4 @@
-# Vyuka
+# Výuka
 
 # Interaktivní výukové aplikace
 
@@ -7,10 +7,10 @@ Kolekce interaktivních výukových aplikací pro studenty gymnázia.
 ## Základy společenských věd
 
 ### Psychologie
-- Laboratoř osobnosti – typologie osobnosti, temperament, Jung, Eysenck a Big Five.
+- [Laboratoř osobnosti](osobnost.html) – typologie osobnosti, temperament, Jung, Eysenck a Big Five.
 
 ### Sociologie
-- Stratifikace společnosti - sociální vrstvy, status, role, mobilita.
+- [Stratifikace společnosti](stratifikace.html) – sociální vrstvy, status, role, mobilita.
 
 ## Informatika
 
