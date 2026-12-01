@@ -9,6 +9,9 @@ Kolekce interaktivních výukových aplikací pro studenty gymnázia.
 ### Psychologie
 - Laboratoř osobnosti – typologie osobnosti, temperament, Jung, Eysenck a Big Five.
 
+### Sociologie
+- Stratifikace společnosti - sociální vrstvy, status, role, mobilita.
+
 ## Informatika
 
 Připravujeme další výukové aplikace.
