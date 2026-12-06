@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Laboratoř osobnosti</title>
+<title>Typologie osobnosti</title>
 <style>
 :root{color-scheme:light;--ink:#202039;--muted:#57566f;--purple:#5834c5;--line:#e3e0ed;--paper:#f7f7fc;--nav:#18162c;--lav:#ebe5ff}
 *{box-sizing:border-box}
@@ -57,7 +57,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:750;margin-b
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <div class="shell">
 <aside>
-<div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Laboratoř<br>osobnosti<small>Gymnázium · ZSV</small></div></div>
+<div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div>Typologie<br>osobnosti<small>Gymnázium · ZSV</small></div></div>
  <a href="./" style="display:block; padding:10px;
 background:#5834c5; color:white;
 text-decoration:none; border-radius:8px;
@@ -188,7 +188,7 @@ function card([id,name,icon,description,,bg,fg]) {
  return `<a class="card" href="#${id}"><span class="symbol" style="--bg:${bg||'#eee7ff'};--fg:${fg||'#552fbc'}" aria-hidden="true">${icon}</span><h3>${name}</h3><p>${description}</p><span class="cta">Otevřít</span></a>`;
 }
 function home() {
- return `<section class="hero"><div><p class="eyebrow">Interaktivní výuka · ZSV</p><h1>Laboratoř<br>osobnosti</h1><p>Prozkoumej, jak se psychologie posunula od čtyř temperamentů k pěti osobnostním rysům. Vyzkoušej si diagramy, modelové situace a závěrečný test.</p>${link('Začít výuku','hipp')}</div>
+ return `<section class="hero"><div><p class="eyebrow">Interaktivní výuka · ZSV</p><h1>Typologie<br>osobnosti</h1><p>Prozkoumej, jak se psychologie posunula od čtyř temperamentů k pěti osobnostním rysům. Vyzkoušej si diagramy, modelové situace a závěrečný test.</p>${link('Začít výuku','hipp')}</div>
  <div class="illustration" aria-hidden="true"><div class="orbit"></div>${['#b392ff','#82e1c3','#7faaff','#ffa995','#e38fce'].map((c,i)=>`<i class="petal" style="--petal:${c};--turn:${i*72}deg"></i>`).join('')}<span class="spark">✦</span><span class="spark">✧</span></div></section>
  <div class="section-row"><h2>Výukové kapitoly</h2></div><div class="grid">${lessons.map(card).join('')}</div>
  <div class="section-row"><h2>Procvičování</h2></div><div class="grid two">${card(['situace','Modelové situace','◇','15 příběhů s okamžitou zpětnou vazbou.'])}${card(['test','Znalostní test','✓','20 otázek s výsledkem a vysvětlením.'])}</div>
