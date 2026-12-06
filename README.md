@@ -1,3 +1,8 @@
+<style>
+.container-lg > h1:first-child {
+    display: none;
+}
+</style>
 # Výuka
 
 # Interaktivní výukové aplikace
