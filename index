@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní výukové aplikace pro studenty gymnázia.">
+  <title>Výuka | Výukový portál gymnázia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #16243d;
+      --text: #121b2c;
+      --muted: #465166;
+      --line: #cbd3df;
+      --surface: #edf0f5;
+      --purple: #6b388b;
+      --blue: #145a9f;
+      --green: #357044;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--text); background: var(--surface); line-height: 1.55; }
+    h1, h2, h3, p { margin: 0; }
+    button, input { font: inherit; }
+    svg { display: block; flex-shrink: 0; }
+    :focus-visible { outline: 3px solid #2760bd; outline-offset: 4px; }
+
+    .layout { width: min(1320px, calc(100% - 80px)); margin-inline: auto; }
+    .hero {
+      background: linear-gradient(110deg, #1a2b48, var(--navy) 62%);
+      color: #fff;
+    }
+    .hero .layout { padding-block: 22px 26px; }
+    h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -.055em; }
+    .subtitle { margin-top: 6px; font-size: clamp(1.09rem, 2.2vw, 1.55rem); }
+    .intro { margin-top: 3px; color: #d3dded; }
+
+    main { padding-bottom: 36px; }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .search {
+      display: flex;
+      flex: 1 1 430px;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+    .search label { font-weight: 700; }
+    .search-field { position: relative; flex: 1; min-width: 0; }
+    .search-field svg {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px 8px 38px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #7d899d;
+      border-radius: 4px;
+    }
+    input::placeholder { color: #58667c; }
+    .filters { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .filter-options { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter {
+      min-height: 44px;
+      padding: 7px 13px;
+      border: 1px solid #7d899d;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+    .subject { margin-top: 31px; }
+    .section-heading {
+      margin-bottom: 16px;
+      padding: 2px 0 2px 16px;
+      border-inline-start: 5px solid var(--purple);
+    }
+    .subject[data-tone="green"] .section-heading { border-color: var(--green); }
+    h2 { font-size: clamp(1.35rem, 3.2vw, 2.05rem); line-height: 1.2; letter-spacing: -.035em; }
+    .lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card, .pending {
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .card {
+      --accent: var(--blue);
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      padding: 22px 25px;
+      box-shadow: 0 2px 4px #17243b08;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card[data-tone="purple"] { --accent: var(--purple); }
+    .card[data-tone="green"], .pending { --accent: var(--green); }
+    .card-top { display: flex; gap: 16px; align-items: center; }
+    .lesson-icon { display: block; color: var(--accent); }
+    .lesson-icon svg { width: 42px; height: 42px; }
+    .category { color: var(--muted); font-weight: 550; }
+    h3 { margin-top: 2px; font-size: clamp(1.18rem, 2.55vw, 1.65rem); line-height: 1.2; letter-spacing: -.025em; }
+    .description { color: var(--muted); margin: 12px 0 18px; }
+    .launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 7px 13px;
+      margin-top: auto;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .pending, .empty { color: var(--muted); padding: 14px 25px; }
+    .empty { margin-top: 16px; }
+    footer { border-top: 1px solid var(--line); background: #e4e9f1; padding-block: 18px; color: var(--muted); font-size: .9rem; }
+    footer .layout { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; }
+    footer strong { color: var(--text); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-2px); box-shadow: 0 5px 14px #253c5e17; }
+      .launch:hover { color: #fff; background: var(--accent); }
+      .filter:not([aria-pressed="true"]):hover { background: #dfe6f1; }
+    }
+    @media (max-width: 740px) {
+      .layout { width: calc(100% - 32px); }
+      .hero .layout { padding-block: 23px; }
+      .tools { padding-block: 16px; }
+      .search { flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: 5px; }
+      .lessons { grid-template-columns: 1fr; gap: 12px; }
+      .subject { margin-top: 24px; }
+      .card, .pending, .empty { padding-inline: 16px; }
+      .lesson-icon svg { width: 34px; height: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Jedna sada ikon pro celou stránku. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></symbol>
+    <symbol id="icon-mind" viewBox="0 0 24 24"><path d="M12 5a2.5 2.5 0 0 0-5-.2 3.3 3.3 0 0 0-2 5.5 3.5 3.5 0 0 0 1.7 6.1A2.7 2.7 0 0 0 12 18V5a2.5 2.5 0 0 1 5-.2 3.3 3.3 0 0 1 2 5.5 3.5 3.5 0 0 1-1.7 6.1A2.7 2.7 0 0 1 12 18M5 10.3c1-.7 2.1-.7 3 .1m11-.1c-1-.7-2.1-.7-3 .1"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="hero">
+    <div class="layout">
+      <h1>Výuka</h1>
+      <p class="subtitle">Interaktivní výukové aplikace pro studenty gymnázia</p>
+      <p class="intro">Prozkoumejte učivo a procvičte si ho vlastním tempem.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="tools" id="tools" hidden>
+      <div class="search">
+        <label for="query">Vyhledat lekci</label>
+        <div class="search-field">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="query" type="search" placeholder="Název, předmět nebo klíčové slovo" autocomplete="off">
+        </div>
+      </div>
+      <fieldset class="filters">
+        <legend class="sr-only">Vyučovací předměty</legend>
+        <div class="filter-options" id="filters"></div>
+      </fieldset>
+    </div>
+
+    <p id="status" class="sr-only" role="status"></p>
+    <p id="empty" class="empty" hidden>Žádná lekce neodpovídá hledání. Zkuste jiné slovo nebo změňte filtr.</p>
+
+    <!-- Nový předmět přidejte jako sekci .subject s jedinečným id.
+         Lekci přidejte jako kartu. Kategorie, název, popis a data-keywords se prohledávají automaticky. -->
+    <div id="catalog">
+      <section class="subject" id="zsv" aria-labelledby="heading-zsv">
+        <div class="section-heading">
+          <h2 id="heading-zsv">Základy společenských věd</h2>
+        </div>
+        <div class="lessons">
+          <article class="card" data-tone="purple" data-keywords="zsv psychologie psychika povaha rysy osobnosti">
+            <div class="card-top">
+              <span class="lesson-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-mind"/></svg>
+              </span>
+              <div>
+                <p class="category">Psychologie</p>
+                <h3 id="title-osobnost">Typologie osobnosti</h3>
+              </div>
+            </div>
+            <p class="description">Temperament, Hippokratés, Jung, Eysenck a Big Five.</p>
+            <a class="launch" href="osobnost.html" aria-labelledby="launch-osobnost title-osobnost">
+              <span id="launch-osobnost">Spustit lekci</span>
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </article>
+          <article class="card" data-tone="blue" data-keywords="zsv sociologie společnost nerovnost hierarchie">
+            <div class="card-top">
+              <span class="lesson-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-people"/></svg>
+              </span>
+              <div>
+                <p class="category">Sociologie</p>
+                <h3 id="title-stratifikace">Stratifikace společnosti</h3>
+              </div>
+            </div>
+            <p class="description">Sociální vrstvy, sociální status, sociální role a sociální mobilita.</p>
+            <a class="launch" href="stratifikace.html" aria-labelledby="launch-stratifikace title-stratifikace">
+              <span id="launch-stratifikace">Spustit lekci</span>
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </article>
+        </div>
+      </section>
+      <section class="subject" id="informatika" data-tone="green" aria-labelledby="heading-informatika">
+        <div class="section-heading">
+          <h2 id="heading-informatika">Informatika</h2>
+        </div>
+        <div class="lessons" hidden></div>
+        <p class="pending">Další lekce připravujeme</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="layout">
+      <strong>Výuka</strong>
+      <p>Aplikace využijete při výuce i samostatném studiu. Nevyžadují instalaci ani registraci.</p>
+    </div>
+  </footer>
+
+  <script>
+    const query = document.querySelector('#query');
+    const filters = document.querySelector('#filters');
+    const status = document.querySelector('#status');
+    const empty = document.querySelector('#empty');
+
+    // Vyhledávání funguje i při psaní bez české diakritiky.
+    function normalize(value) {
+      return value.toLocaleLowerCase('cs').normalize('NFD').replace(/\p{M}/gu, '').trim();
+    }
+
+    const subjects = Array.from(document.querySelectorAll('#catalog .subject'), section => {
+      const title = section.querySelector('h2').textContent;
+      const lessons = Array.from(section.querySelectorAll('.card'), card => ({
+        card,
+        searchText: normalize([title, card.textContent, card.dataset.keywords].join(' '))
+      }));
+      return {
+        section, title, lessons,
+        grid: section.querySelector('.lessons'),
+        pending: section.querySelector('.pending')
+      };
+    });
+
+    let activeSubject = '';
+    for (const [id, label] of [['', 'Všechny'], ...subjects.map(({ section, title }) => [section.id, title])]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'filter';
+      button.textContent = label;
+      button.dataset.subject = id;
+      button.setAttribute('aria-pressed', String(id === activeSubject));
+      filters.append(button);
+    }
+
+    function updateLessons() {
+      const terms = normalize(query.value).split(/\s+/).filter(Boolean);
+      let lessonCount = 0;
+      let visibleSections = 0;
+
+      for (const { section, title, lessons, grid, pending } of subjects) {
+        const selected = !activeSubject || section.id === activeSubject;
+        let matches = 0;
+
+        for (const { card, searchText } of lessons) {
+          const visible = selected && terms.every(term => searchText.includes(term));
+          card.hidden = !visible;
+          matches += Number(visible);
+        }
+
+        const showPending = selected && lessons.length === 0 && terms.every(term => normalize(title).includes(term));
+        if (pending) pending.hidden = !showPending;
+        grid.hidden = matches === 0;
+        section.hidden = matches === 0 && !showPending;
+        lessonCount += matches;
+        visibleSections += Number(!section.hidden);
+      }
+
+      empty.hidden = visibleSections > 0;
+      status.textContent = visibleSections === 0
+        ? empty.textContent
+        : lessonCount === 0
+          ? 'Další lekce připravujeme.'
+          : `Počet zobrazených lekcí: ${lessonCount}.`;
+    }
+
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      activeSubject = button.dataset.subject;
+      for (const option of filters.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      updateLessons();
+    });
+
+    query.addEventListener('input', updateLessons);
+    document.querySelector('#tools').hidden = false;
+    updateLessons();
+  </script>
+</body>
+</html>
